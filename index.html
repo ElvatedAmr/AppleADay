@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 /* ===== Hand-written utility CSS (no external framework / no runtime dependency — guaranteed to render even fully offline) ===== */
 .bg-cream{background-color:rgb(250 249 245);}
@@ -94,6 +95,10 @@
 .bg-white\/75{background-color:rgb(255 255 255 / 0.75);}
 .text-white\/75{color:rgb(255 255 255 / 0.75);}
 .border-white\/75{border-color:rgb(255 255 255 / 0.75);}
+.bg-citrus{background-color:rgb(242 183 20);}
+.text-citrus{color:rgb(184 131 15);}
+.border-citrus{border-color:rgb(242 183 20);}
+.bg-citrus\/20{background-color:rgb(242 183 20 / 0.20);}
 
 /* ===== LAYOUT ===== */
 .block{display:block}
@@ -280,6 +285,14 @@ input,select{font-family:inherit}
   @keyframes popIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
   .safe-top { padding-top: env(safe-area-inset-top); }
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* Leaflet map polish to match the app's design system */
+  .leaflet-container { font-family: 'Inter', sans-serif; background: #EBF3E8; }
+  .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 4px 16px rgba(30,36,30,0.18); }
+  .leaflet-popup-content { font-size: 12.5px; color: #1E241E; margin: 10px 13px; line-height: 1.4; }
+  .leaflet-popup-tip { box-shadow: none; }
+  .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,0.8) !important; }
+  .leaflet-control-zoom a { color: #1E241E !important; }
 </style>
 </head>
 <body class="bg-cream text-eggplant">
@@ -358,6 +371,25 @@ input,select{font-family:inherit}
             <option value="">Pick a dining hall…</option>
           </select>
           <div id="lookup-result"></div>
+        </div>
+
+        <h3 class="font-display font-bold text-[15px] mb-3 mt-2">Map</h3>
+        <div class="bg-white border border-mushroom rounded-3xl p-4 mb-6">
+          <div class="flex gap-2 mb-3 flex-wrap" id="map-filters">
+            <button type="button" data-action="set-map-filter" data-value="all" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-eggplant text-white border-eggplant">All Spots</button>
+            <button type="button" data-action="set-map-filter" data-value="campus" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-white text-eggplant/55 border-mushroom">On Campus</button>
+            <button type="button" data-action="set-map-filter" data-value="off" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-white text-eggplant/55 border-mushroom">Off Campus</button>
+          </div>
+          <div id="campus-map" class="relative w-full rounded-2xl overflow-hidden bg-celery" style="height:260px;z-index:0"></div>
+          <p class="text-[10px] text-eggplant/40 mt-2">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="underline">OpenStreetMap</a> contributors</p>
+          <div id="map-legend" class="flex items-center gap-3 flex-wrap mt-2 text-[11px] text-eggplant/55 font-medium"></div>
+          <div id="map-empty" class="hidden text-center text-sm text-eggplant/45 italic py-10">No check-ins logged yet — your map will fill in as you go.</div>
+
+          <div class="mt-4 pt-4 border-t border-mushroom">
+            <button type="button" id="btn-find-nearby" data-action="find-nearby" class="press w-full bg-celery text-kale font-semibold py-3 rounded-2xl text-sm flex items-center justify-center gap-2">📍 Find restaurants near me</button>
+            <p id="nearby-status" class="text-xs text-eggplant/50 mt-2.5 hidden"></p>
+            <div id="nearby-list" class="space-y-2 mt-2.5"></div>
+          </div>
         </div>
 
         <h3 class="font-display font-bold text-[15px] mb-3 mt-2">UMD dining halls</h3>
@@ -444,7 +476,10 @@ input,select{font-family:inherit}
 
   <!-- EMERGENCY MODAL -->
   <div id="emergency-modal" class="hidden fixed inset-0 z-50 bg-tomato flex flex-col safe-top safe-bottom">
-    <div class="flex-1 flex flex-col justify-center px-8 pop-in">
+    <div class="flex justify-end px-5 pt-4">
+      <button type="button" data-action="close-emergency" aria-label="Close" class="press w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center text-lg font-bold">✕</button>
+    </div>
+    <div class="flex-1 flex flex-col justify-center px-8 pop-in -mt-12">
       <div class="text-5xl mb-5">🚨</div>
       <h2 class="text-white font-display font-extrabold text-[26px] leading-tight mb-3">Your safety comes first.</h2>
       <p class="text-white/90 text-[15px] leading-relaxed mb-8">You flagged a severe symptom. If you carry an EpiPen, use it now. Then get help immediately — don't wait to see if it passes.</p>
@@ -456,11 +491,37 @@ input,select{font-family:inherit}
     </div>
   </div>
 
+  <!-- AI HELP CHAT -->
+  <button type="button" id="chat-fab" data-action="open-chat" class="press hidden fixed bottom-28 right-4 z-40 w-14 h-14 rounded-full bg-kale text-white text-2xl flex items-center justify-center" aria-label="Open help chat">💬</button>
+
+  <div id="chat-panel" class="hidden fixed inset-0 z-50 flex flex-col safe-top safe-bottom">
+    <div class="absolute inset-0 bg-eggplant/40" data-action="close-chat"></div>
+    <div class="relative mt-auto bg-cream rounded-t-[2rem] pop-in flex flex-col" style="height:82%">
+      <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-mushroom flex-shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-kale text-white flex items-center justify-center text-base">🌱</div>
+          <div>
+            <p class="font-display font-bold text-sm leading-tight">ApplADay Helper</p>
+            <p class="text-[11px] text-eggplant/50">Answers FAQs — on-device, no internet needed</p>
+          </div>
+        </div>
+        <button type="button" data-action="close-chat" aria-label="Close chat" class="press w-8 h-8 rounded-full bg-white border border-mushroom flex items-center justify-center text-sm">✕</button>
+      </div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+      <div id="chat-suggestions" class="px-5 pb-2 flex gap-2 overflow-y-auto flex-wrap flex-shrink-0"></div>
+      <div class="px-5 pb-6 pt-2 flex items-center gap-2 border-t border-mushroom flex-shrink-0 safe-bottom">
+        <input id="chat-input" type="text" data-action="chat-input" placeholder="Ask about check-ins, allergies, safety…" class="flex-1 border border-mushroom rounded-full px-4 py-3 bg-white outline-none focus:border-kale text-sm">
+        <button type="button" data-action="send-chat" aria-label="Send" class="press w-11 h-11 rounded-full bg-kale text-white flex items-center justify-center text-base flex-shrink-0">➤</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 bg-eggplant text-white text-sm font-medium px-5 py-3 rounded-2xl z-50 max-w-[85%] text-center opacity-0 translate-y-4 transition-all duration-300"></div>
 
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 /* ============================= DATA ============================= */
 const ALLERGIES = [
@@ -524,6 +585,44 @@ const SYMPTOMS = [
   { id: 'breathing', label: 'Trouble Breathing', severe: true }
 ];
 
+const SAFE_MOODS = [
+  { id: 'great', emoji: '😋', label: 'Great' },
+  { id: 'good', emoji: '🙂', label: 'Good' },
+  { id: 'meh', emoji: '😐', label: 'Just okay' }
+];
+const TRIGGER_MOODS = [
+  { id: 'uncomfortable', emoji: '😣', label: 'Uncomfortable' },
+  { id: 'upset', emoji: '🤢', label: 'Queasy' },
+  { id: 'sad', emoji: '😢', label: 'Upset' },
+  { id: 'scared', emoji: '😨', label: 'Scared' }
+];
+function moodMeta(id) {
+  return SAFE_MOODS.find(m => m.id === id) || TRIGGER_MOODS.find(m => m.id === id) || null;
+}
+
+/* ============================= AI HELPER KNOWLEDGE BASE ============================= */
+/* Fully local, rule-based keyword matching — no network call, no external API, works offline. */
+const CHAT_KB = [
+  { keywords: ['emergency', 'epipen', 'epi pen', '911', 'cant breathe', "can't breathe", 'breathing', 'swelling', 'throat', 'anaphyla'], answer: "If you're struggling to breathe or your face or throat is swelling, don't wait — use your EpiPen now if you carry one, and call 911 or UMD Police at 301-405-3333. I'm opening the emergency screen for you now.", emergency: true },
+  { keywords: ['check in', 'checkin', 'log a meal', 'log meal', 'three tap', 'how does check'], answer: "Tap the green card on the Check-In tab, choose Safe or Trigger, then confirm or pick your symptoms — three taps, zero typing. Your meal time and location fill in automatically from GPS, and you can always override either one." },
+  { keywords: ['location', 'gps', 'override', 'wrong hall', 'wrong location', 'buildings are close'], answer: "If GPS gets confused — totally normal since some campus buildings sit close together — just tap the dropdown under your location pill and pick the right spot yourself. It saves instantly and remembers your choice for that check-in." },
+  { keywords: ['private', 'privacy', 'data', 'who sees', 'stored', 'server'], answer: "Everything you log stays right here on your device in local storage — nothing is sent to a server. You can export it as a JSON file or wipe it completely from Profile → Clear all data, anytime." },
+  { keywords: ['purple zone'], answer: "The Purple Zone at Yahentamitsi is a fully separate prep area and serving line, free of the top 9 allergens, with its own toaster and utensils — one of the safest stations on campus." },
+  { keywords: ['change allerg', 'edit allerg', 'add allerg', 'remove allerg', 'update my profile', 'update profile'], answer: "Head to Profile, then search or tap any allergy pill to toggle it on or off. Safe Spots, tips, and station matches all update instantly — no save button needed." },
+  { keywords: ['demo', 'sample data', 'test data', 'load data'], answer: "In Profile, tap '✨ Load 2-week sample data' to instantly fill the app with realistic campus logs — great for trying things out or showing someone how it works." },
+  { keywords: ['safe spot', 'dining hall', 'which hall', 'where should i eat', 'best hall'], answer: "Check the Safe Spots tab — it shows a live safety percentage for each UMD dining hall calculated from your own logs, plus allergen-free stations matched to your profile." },
+  { keywords: ['off campus', 'traveling', 'restaurant', 'eating out', 'anywhere'], answer: "Safe Spots has an 'Eating safely anywhere' section with cross-contact tips for each of your allergies — useful at any restaurant or trip, not just UMD dining halls." },
+  { keywords: ['map', 'pin', 'where have i eaten'], answer: "The map inside Safe Spots plots every place you've checked in on a real OpenStreetMap map, color-coded by how safe it's been for you — filter it to On Campus or Off Campus with the pills up top." },
+  { keywords: ['nearby', 'restaurants near', 'find food', 'find restaurants'], answer: "Tap '📍 Find restaurants near me' under the map in Safe Spots — it uses your real GPS location and pulls live nearby restaurants, cafes, and fast food spots from OpenStreetMap, then drops pins and a tappable list with directions." },
+  { keywords: ['history', 'past meals', 'delete a log', 'remove a log', 'delete log'], answer: "Your full timeline lives in the History tab. Tap the ✕ on any entry to delete it, or use the filter pills to see just Safe or just Trigger meals." },
+  { keywords: ['who made', 'what is this app', 'what does this app do', 'about appladay', 'about this app'], answer: "ApplADay is a food allergy companion built for college life — quick, zero-typing check-ins before and after meals, so you can actually spot patterns instead of guessing." },
+  { keywords: ['mood', 'emoji', 'feeling'], answer: "After you log a meal, you can tap an emoji for how you're feeling — it shows up right in your History so you can see patterns in more than just safe vs. trigger." },
+  { keywords: ['hi', 'hello', 'hey', 'yo'], answer: "Hey! I'm here to help with anything about using ApplADay. Ask me about check-ins, allergies, Safe Spots, the map, or emergencies." },
+  { keywords: ['thank', 'thanks'], answer: "Anytime! Stay safe out there 🍏" }
+];
+const CHAT_SUGGESTIONS = ["How does check-in work?", "What if I have a reaction?", "Is my data private?", "What's the Purple Zone?", "How do I change my allergies?"];
+const CHAT_FALLBACK = "I'm not totally sure about that one — I'm a simple built-in helper, not a full AI. Try asking about check-ins, your allergies, Safe Spots, the campus map, your data, or what to do in an emergency.";
+
 const HALL_INFO = [
   { name: 'Yahentamitsi Dining Hall', subtitle: 'South Campus · All-You-Care-to-Eat', desc: "UMD's newest dining hall, and the easiest one to trust if you're managing allergies. The Purple Zone is prepped in its own space with its own tools, well away from the top allergens.", tags: ['peanuts', 'tree-nuts', 'dairy', 'lactose', 'gluten', 'soy', 'vegan', 'vegetarian'] },
   { name: '251 North', subtitle: 'North Campus · All-You-Care-to-Eat', desc: "Good pick if you eat halal or plant-based — there's a dedicated line for both. Grab-and-go kiosks near the entrance list ingredients so you can scan before you commit.", tags: ['vegan', 'vegetarian', 'halal', 'soy', 'dairy', 'lactose'] },
@@ -572,12 +671,16 @@ let checkinState = {
   step: 1,
   status: null,
   symptoms: new Set(),
+  mood: null,
   location: null,
   locationSource: 'auto',
   mealType: 'Lunch',
   coords: null,
   locating: false
 };
+let mapFilter = 'all';
+let chatOpen = false;
+let chatHistory = [];
 
 /* ============================= STORAGE ============================= */
 function loadProfile() {
@@ -621,6 +724,27 @@ function haversineMeters(lat1, lon1, lat2, lon2) {
   const dLon = toRad(lon2 - lon1);
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function currentSafeStreak() {
+  // Counts consecutive days (ending today or yesterday) with at least one logged meal and zero triggers.
+  const byDay = {};
+  logs.forEach(l => {
+    const day = new Date(l.timestamp).toDateString();
+    if (!byDay[day]) byDay[day] = { safe: 0, trigger: 0 };
+    if (l.status === 'safe') byDay[day].safe++; else byDay[day].trigger++;
+  });
+  let streak = 0;
+  let cursor = new Date();
+  // allow the streak to still count if today has no logs yet
+  if (!byDay[cursor.toDateString()]) cursor.setDate(cursor.getDate() - 1);
+  while (true) {
+    const key = cursor.toDateString();
+    const day = byDay[key];
+    if (!day || day.trigger > 0) break;
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
 }
 function autoMealType() {
   const h = new Date().getHours();
@@ -843,7 +967,7 @@ function resetCheckin() {
   const keepSource = checkinState.locationSource;
   const keepCoords = checkinState.coords;
   checkinState = {
-    step: 1, status: null, symptoms: new Set(),
+    step: 1, status: null, symptoms: new Set(), mood: null,
     location: keepLocation, locationSource: keepSource,
     mealType: autoMealType(), coords: keepCoords, locating: false
   };
@@ -953,7 +1077,9 @@ function renderCheckIn() {
   let html = '';
 
   if (checkinState.step === 1) {
+    const streak = currentSafeStreak();
     html +=
+      (streak > 0 ? '<div class="flex items-center gap-2 bg-citrus/20 border border-citrus text-eggplant rounded-2xl px-4 py-3 mb-4 fade-in"><span class="text-xl">🔥</span><span class="text-sm font-semibold">' + streak + '-day safe streak — keep it going!</span></div>' : '') +
       '<button type="button" data-action="go-to-step2" class="bg-kale rounded-[1.75rem] p-7 text-white press w-full text-left fade-in">' +
         '<p class="text-sm opacity-75 mb-1 font-medium">Quick check-in</p>' +
         '<h2 class="text-2xl font-display font-extrabold mb-3 leading-tight">How was your meal?</h2>' +
@@ -978,11 +1104,18 @@ function renderCheckIn() {
   } else if (checkinState.step === 3 && checkinState.status === 'safe') {
     html += '<p class="text-[11px] font-bold text-kale uppercase tracking-wide mb-3">Step 3 of 3</p>';
     html += contextBarHtml();
+    const moodPills = SAFE_MOODS.map(m => {
+      const active = checkinState.mood === m.id;
+      const cls = active ? 'bg-celery border-kale' : 'bg-cream border-mushroom';
+      return '<button type="button" data-action="set-mood" data-id="' + m.id + '" class="pill-btn flex-1 border rounded-2xl py-3.5 text-center ' + cls + '"><div class="text-2xl mb-1">' + m.emoji + '</div><div class="text-[11px] font-semibold text-eggplant/70">' + m.label + '</div></button>';
+    }).join('');
     html +=
       '<div class="fade-in text-center bg-white border border-mushroom rounded-3xl p-7">' +
         '<div class="text-5xl mb-3">🎉</div>' +
         '<h2 class="text-xl font-display font-bold mb-1">Nice — logging a safe meal</h2>' +
-        '<p class="text-sm text-eggplant/55 mb-6">' + escapeHtml(checkinState.mealType) + ' · ' + escapeHtml(checkinState.location || 'Unknown') + '</p>' +
+        '<p class="text-sm text-eggplant/55 mb-5">' + escapeHtml(checkinState.mealType) + ' · ' + escapeHtml(checkinState.location || 'Unknown') + '</p>' +
+        '<p class="text-[11px] font-bold text-eggplant/45 uppercase tracking-wide mb-2.5 text-left">How are you feeling? (optional)</p>' +
+        '<div class="flex gap-2 mb-6">' + moodPills + '</div>' +
         '<button type="button" data-action="confirm-safe" class="press w-full bg-eggplant text-white font-display font-bold py-4 rounded-2xl text-lg">Confirm Safe Meal</button>' +
       '</div>';
   } else if (checkinState.step === 3 && checkinState.status === 'trigger') {
@@ -993,11 +1126,18 @@ function renderCheckIn() {
       const cls = active ? 'bg-tomato text-white border-tomato' : 'bg-cream text-eggplant/70 border-mushroom';
       return '<button type="button" data-action="toggle-symptom" data-id="' + s.id + '" class="pill-btn border rounded-2xl py-3 text-sm font-medium ' + cls + '">' + s.label + '</button>';
     }).join('');
+    const moodPills = TRIGGER_MOODS.map(m => {
+      const active = checkinState.mood === m.id;
+      const cls = active ? 'bg-blush border-tomato' : 'bg-cream border-mushroom';
+      return '<button type="button" data-action="set-mood" data-id="' + m.id + '" class="pill-btn flex-1 border rounded-2xl py-3 text-center ' + cls + '"><div class="text-xl mb-0.5">' + m.emoji + '</div><div class="text-[10px] font-semibold text-eggplant/70">' + m.label + '</div></button>';
+    }).join('');
     html +=
       '<div class="fade-in bg-white border border-mushroom rounded-3xl p-6">' +
         '<h2 class="text-xl font-display font-bold mb-1">Sorry to hear that 💛</h2>' +
         '<p class="text-sm text-eggplant/55 mb-4">What are you feeling? Tap everything that applies.</p>' +
-        '<div class="grid grid-cols-2 gap-2 mb-5">' + pills + '</div>' +
+        '<div class="grid grid-cols-2 gap-2 mb-4">' + pills + '</div>' +
+        '<p class="text-[11px] font-bold text-eggplant/45 uppercase tracking-wide mb-2.5">Mood (optional)</p>' +
+        '<div class="flex gap-2 mb-5">' + moodPills + '</div>' +
         '<div class="bg-white border border-turmeric/30 text-turmeric text-xs rounded-2xl p-3.5 mb-5 leading-relaxed">Trouble breathing or real swelling? Use your EpiPen if it\'s prescribed, and call 911 or UMD Police (301-405-3333) right away.</div>' +
         '<button type="button" data-action="log-reaction" class="press w-full bg-eggplant text-white font-display font-bold py-4 rounded-2xl text-lg">Log Reaction</button>' +
       '</div>';
@@ -1028,6 +1168,10 @@ function toggleSymptom(id) {
   }
   renderCheckIn();
 }
+function setMood(id) {
+  checkinState.mood = checkinState.mood === id ? null : id;
+  renderCheckIn();
+}
 function saveLogEntry(status, symptomIds) {
   logs.unshift({
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -1035,7 +1179,9 @@ function saveLogEntry(status, symptomIds) {
     mealType: checkinState.mealType,
     location: checkinState.location || 'Unknown',
     status: status,
-    symptoms: symptomIds || []
+    symptoms: symptomIds || [],
+    mood: checkinState.mood || null,
+    coords: checkinState.coords || null
   });
   saveLogs();
 }
@@ -1086,11 +1232,213 @@ function renderLookupResult(hallName) {
       stations.map(st => '<div class="mt-2 pt-2 border-t border-mushroom/70"><p class="text-xs font-bold">' + escapeHtml(st.station) + '</p><p class="text-[11px] text-eggplant/60 leading-relaxed">' + escapeHtml(st.desc) + '</p></div>').join('') +
     '</div>';
 }
+/* ---- Real interactive map: Leaflet.js + OpenStreetMap tiles (free, no API key) ---- */
+// Locations without real-world coordinates get geocoded loosely near campus so every
+// check-in still appears somewhere sensible even when GPS wasn't captured for that log.
+const FALLBACK_COORDS = {
+  'Off-Campus': { lat: 38.9897, lng: -76.9378 },
+  'Home': { lat: 38.9897, lng: -76.9378 },
+  'Other / Traveling': { lat: 38.9897, lng: -76.9378 },
+  'Unknown': { lat: 38.9869, lng: -76.9426 }
+};
+let leafletMap = null;
+let leafletMarkersLayer = null;
+let userLocationMarker = null;
+let nearbyMarkersLayer = null;
+
+function coordsForLocation(name) {
+  return CAMPUS_COORDS[name] || FALLBACK_COORDS[name] || FALLBACK_COORDS['Unknown'];
+}
+function jitter(coord, seed) {
+  // Small deterministic offset so multiple logs at the same spot don't stack exactly on one pixel.
+  const r = Math.abs(Math.sin(seed * 999)) * 0.0006;
+  const a = (seed % 360) * (Math.PI / 180);
+  return { lat: coord.lat + Math.cos(a) * r, lng: coord.lng + Math.sin(a) * r };
+}
+
+function setMapFilter(f) { mapFilter = f; renderCampusMap(); }
+
+function ensureLeafletMap() {
+  if (leafletMap || typeof L === 'undefined') return leafletMap;
+  const mapEl = document.getElementById('campus-map');
+  if (!mapEl) return null;
+  leafletMap = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true }).setView([38.9869, -76.9426], 15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(leafletMap);
+  leafletMap.on('click', () => leafletMap.scrollWheelZoom.enable());
+  leafletMarkersLayer = L.layerGroup().addTo(leafletMap);
+  nearbyMarkersLayer = L.layerGroup().addTo(leafletMap);
+  return leafletMap;
+}
+
+function pinDivIcon(color, label) {
+  return L.divIcon({
+    className: '',
+    html: '<div style="width:30px;height:30px;background:' + color + ';border-radius:9999px;border:2.5px solid white;box-shadow:0 2px 6px rgba(30,36,30,0.3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white">' + label + '</div>',
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    popupAnchor: [0, -15]
+  });
+}
+
+function renderCampusMap() {
+  document.querySelectorAll('#map-filters [data-action="set-map-filter"]').forEach(btn => {
+    const active = btn.dataset.value === mapFilter;
+    btn.classList.toggle('bg-eggplant', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('border-eggplant', active);
+    btn.classList.toggle('bg-white', !active);
+    btn.classList.toggle('text-eggplant/55', !active);
+    btn.classList.toggle('border-mushroom', !active);
+  });
+
+  const emptyEl = document.getElementById('map-empty');
+  const legendEl = document.getElementById('map-legend');
+  const mapEl = document.getElementById('campus-map');
+
+  let relevantLogs = logs;
+  if (mapFilter === 'campus') relevantLogs = logs.filter(l => CAMPUS_HALLS.includes(l.location));
+  if (mapFilter === 'off') relevantLogs = logs.filter(l => !CAMPUS_HALLS.includes(l.location));
+
+  const map = ensureLeafletMap();
+  if (!map) {
+    mapEl.innerHTML = '<div class="flex items-center justify-center h-full text-center text-xs text-eggplant/50 px-6">Map couldn\'t load — this usually means no internet connection is available to fetch map tiles right now.</div>';
+    return;
+  }
+
+  leafletMarkersLayer.clearLayers();
+  legendEl.innerHTML =
+    '<span class="flex items-center gap-1"><span style="width:8px;height:8px;border-radius:9999px;background:#2D5A27;display:inline-block"></span>85%+ safe</span>' +
+    '<span class="flex items-center gap-1"><span style="width:8px;height:8px;border-radius:9999px;background:#D97706;display:inline-block"></span>60-84%</span>' +
+    '<span class="flex items-center gap-1"><span style="width:8px;height:8px;border-radius:9999px;background:#C83E37;display:inline-block"></span>below 60%</span>';
+
+  if (!relevantLogs.length) {
+    emptyEl.classList.remove('hidden');
+    setTimeout(() => map.invalidateSize(), 50);
+    return;
+  }
+  emptyEl.classList.add('hidden');
+
+  const byLocation = {};
+  relevantLogs.forEach(l => {
+    if (!byLocation[l.location]) byLocation[l.location] = { total: 0, safe: 0, coords: l.coords || null };
+    byLocation[l.location].total++;
+    if (l.status === 'safe') byLocation[l.location].safe++;
+    if (!byLocation[l.location].coords && l.coords) byLocation[l.location].coords = l.coords;
+  });
+
+  const bounds = [];
+  let seed = 0;
+  Object.keys(byLocation).forEach(loc => {
+    const stat = byLocation[loc];
+    const pct = Math.round((stat.safe / stat.total) * 100);
+    const base = stat.coords || coordsForLocation(loc);
+    const pos = jitter(base, seed++);
+    const color = pct >= 85 ? '#2D5A27' : pct >= 60 ? '#D97706' : '#C83E37';
+    const marker = L.marker([pos.lat, pos.lng], { icon: pinDivIcon(color, pct + '%') });
+    marker.bindPopup('<strong>' + escapeHtml(loc) + '</strong><br>' + pct + '% safe for you · ' + stat.total + ' visit' + (stat.total > 1 ? 's' : ''));
+    marker.addTo(leafletMarkersLayer);
+    bounds.push([pos.lat, pos.lng]);
+  });
+
+  if (bounds.length === 1) {
+    map.setView(bounds[0], 16);
+  } else if (bounds.length > 1) {
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 17 });
+  }
+  setTimeout(() => map.invalidateSize(), 50);
+}
+
+/* ---- Find restaurants near me: real GPS + Overpass API (OpenStreetMap POI data, no key needed) ---- */
+function placeNameFromTags(tags) {
+  return (tags && (tags.name)) || 'Unnamed spot';
+}
+function findNearbyRestaurants() {
+  const btn = document.getElementById('btn-find-nearby');
+  const statusEl = document.getElementById('nearby-status');
+  const listEl = document.getElementById('nearby-list');
+  listEl.innerHTML = '';
+  statusEl.classList.remove('hidden');
+  statusEl.textContent = 'Getting your location…';
+  btn.disabled = true;
+
+  if (!('geolocation' in navigator)) {
+    statusEl.textContent = "This device/browser doesn't support location lookup.";
+    btn.disabled = false;
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const { latitude, longitude } = pos.coords;
+      statusEl.textContent = 'Found you — searching nearby restaurants & cafes…';
+      const map = ensureLeafletMap();
+      if (map) {
+        map.setView([latitude, longitude], 16);
+        if (userLocationMarker) leafletMarkersLayer.removeLayer(userLocationMarker);
+        userLocationMarker = L.circleMarker([latitude, longitude], { radius: 8, color: '#1E241E', fillColor: '#FAF9F5', fillOpacity: 1, weight: 3 });
+        userLocationMarker.bindPopup('You are here').addTo(leafletMarkersLayer);
+        setTimeout(() => map.invalidateSize(), 50);
+      }
+
+      const delta = 0.01; // ~1km box
+      const bbox = (latitude - delta) + ',' + (longitude - delta) + ',' + (latitude + delta) + ',' + (longitude + delta);
+      const query = '[out:json][timeout:15];(node["amenity"~"^(restaurant|cafe|fast_food)$"](' + bbox + ');way["amenity"~"^(restaurant|cafe|fast_food)$"](' + bbox + '););out center 25;';
+      const url = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(query);
+
+      fetch(url).then(r => { if (!r.ok) throw new Error('bad response'); return r.json(); })
+        .then(data => {
+          const elements = (data.elements || []).map(el => {
+            const lat = el.lat || (el.center && el.center.lat);
+            const lng = el.lon || (el.center && el.center.lon);
+            if (lat == null || lng == null) return null;
+            const dist = Math.round(haversineMeters(latitude, longitude, lat, lng));
+            return { name: placeNameFromTags(el.tags), lat: lat, lng: lng, dist: dist, cuisine: el.tags && el.tags.cuisine };
+          }).filter(Boolean).sort((a, b) => a.dist - b.dist).slice(0, 12);
+
+          nearbyMarkersLayer.clearLayers();
+          if (!elements.length) {
+            statusEl.textContent = "No restaurants found nearby through OpenStreetMap's data for this spot — try again somewhere with more listed venues.";
+          } else {
+            statusEl.textContent = 'Found ' + elements.length + ' spot' + (elements.length > 1 ? 's' : '') + ' within about a kilometer:';
+            elements.forEach(spot => {
+              const marker = L.marker([spot.lat, spot.lng], { icon: pinDivIcon('#D97706', '🍽') });
+              marker.bindPopup('<strong>' + escapeHtml(spot.name) + '</strong><br>' + spot.dist + 'm away' + (spot.cuisine ? '<br>' + escapeHtml(spot.cuisine) : ''));
+              marker.addTo(nearbyMarkersLayer);
+            });
+          }
+          listEl.innerHTML = elements.map(spot => {
+            const mapsQuery = encodeURIComponent(spot.name + ' ' + spot.lat + ',' + spot.lng);
+            return (
+              '<div class="bg-cream border border-mushroom rounded-xl p-3 flex items-center justify-between gap-2">' +
+                '<div class="min-w-0"><p class="text-sm font-semibold truncate">' + escapeHtml(spot.name) + '</p><p class="text-[11px] text-eggplant/50">' + spot.dist + 'm away' + (spot.cuisine ? ' · ' + escapeHtml(spot.cuisine) : '') + '</p></div>' +
+                '<a href="https://www.google.com/maps/search/?api=1&query=' + mapsQuery + '" target="_blank" rel="noopener" class="press text-xs font-bold text-kale flex-shrink-0">Directions ↗</a>' +
+              '</div>'
+            );
+          }).join('');
+          btn.disabled = false;
+        })
+        .catch(() => {
+          statusEl.textContent = "Couldn't reach OpenStreetMap's restaurant data right now — check your connection and try again.";
+          btn.disabled = false;
+        });
+    },
+    () => {
+      statusEl.textContent = "Location access was denied or unavailable — enable location permissions for ApplADay and try again.";
+      btn.disabled = false;
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+  );
+}
+
 function renderSafeSpots() {
   const select = document.getElementById('lookup-select');
   if (select.options.length <= 1) {
     select.innerHTML = '<option value="">Pick a dining hall…</option>' + CAMPUS_HALLS.map(h => '<option value="' + escapeAttr(h) + '">' + escapeHtml(h) + '</option>').join('');
   }
+  renderCampusMap();
 
   const hallsEl = document.getElementById('hall-stats');
   hallsEl.innerHTML = HALL_INFO.map(spot => {
@@ -1171,12 +1519,13 @@ function renderHistory() {
     const symptomsHtml = (!isSafe && log.symptoms && log.symptoms.length)
       ? '<div class="flex flex-wrap gap-1 mt-1.5">' + log.symptoms.map(sid => '<span class="text-[10px] bg-blush text-tomato font-semibold px-2 py-0.5 rounded-full">' + escapeHtml(symptomLabel(sid)) + '</span>').join('') + '</div>'
       : '';
+    const mood = log.mood ? moodMeta(log.mood) : null;
     return (
       '<div class="bg-white border border-mushroom rounded-2xl p-4 flex items-start justify-between gap-3">' +
         '<div class="flex items-start gap-3 min-w-0">' +
           '<div class="w-9 h-9 rounded-full flex items-center justify-center text-lg flex-shrink-0 ' + (isSafe ? 'bg-celery' : 'bg-blush') + '">' + (isSafe ? '✅' : '⚠️') + '</div>' +
           '<div class="min-w-0">' +
-            '<p class="font-semibold text-sm truncate">' + escapeHtml(log.mealType) + ' · ' + escapeHtml(log.location) + '</p>' +
+            '<p class="font-semibold text-sm truncate">' + escapeHtml(log.mealType) + ' · ' + escapeHtml(log.location) + (mood ? ' <span title="' + escapeAttr(mood.label) + '">' + mood.emoji + '</span>' : '') + '</p>' +
             '<p class="text-xs text-eggplant/50">' + fmtDateTime(log.timestamp) + '</p>' +
             symptomsHtml +
           '</div>' +
@@ -1253,6 +1602,8 @@ function loadDemoData() {
   const mealSlots = [{ type: 'Breakfast', hour: 8 }, { type: 'Lunch', hour: 12 }, { type: 'Dinner', hour: 18 }];
   const mildSymptoms = ['stomach', 'hives', 'vomiting'];
   const allSymptoms = ['stomach', 'hives', 'swelling', 'vomiting', 'breathing'];
+  const safeMoodIds = SAFE_MOODS.map(m => m.id);
+  const triggerMoodIds = TRIGGER_MOODS.map(m => m.id);
   const demo = [];
   const now = new Date();
 
@@ -1270,13 +1621,16 @@ function loadDemoData() {
         const count = Math.random() < 0.75 ? 1 : 2;
         symptoms = pool.slice().sort(() => Math.random() - 0.5).slice(0, count);
       }
+      const moodPool = isTrigger ? triggerMoodIds : safeMoodIds;
       demo.push({
         id: d.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
         timestamp: d.toISOString(),
         mealType: slot.type,
         location: hall,
         status: isTrigger ? 'trigger' : 'safe',
-        symptoms: symptoms
+        symptoms: symptoms,
+        mood: Math.random() < 0.7 ? moodPool[Math.floor(Math.random() * moodPool.length)] : null,
+        coords: CAMPUS_COORDS[hall] || null
       });
     });
   }
@@ -1289,6 +1643,67 @@ function loadDemoData() {
   if (currentTab === 'history') renderHistory();
   if (currentTab === 'safespots') renderSafeSpots();
   if (currentTab === 'checkin') renderCheckIn();
+}
+
+/* ============================= AI HELP CHAT ============================= */
+function findChatAnswer(text) {
+  const q = text.toLowerCase();
+  for (const entry of CHAT_KB) {
+    if (entry.keywords.some(k => q.includes(k))) return entry;
+  }
+  return null;
+}
+function renderChatSuggestions() {
+  const el = document.getElementById('chat-suggestions');
+  el.innerHTML = CHAT_SUGGESTIONS.map(s => '<button type="button" data-action="chat-suggestion" data-value="' + escapeAttr(s) + '" class="pill-btn text-xs font-semibold px-3 py-2 rounded-full bg-white border border-mushroom text-eggplant/70">' + escapeHtml(s) + '</button>').join('');
+}
+function appendChatBubble(role, text) {
+  const wrap = document.getElementById('chat-messages');
+  const isUser = role === 'user';
+  const bubble =
+    '<div class="flex ' + (isUser ? 'justify-end' : 'justify-start') + ' fade-in">' +
+      '<div class="max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ' + (isUser ? 'bg-kale text-white rounded-br-md' : 'bg-white border border-mushroom text-eggplant rounded-bl-md') + '">' + escapeHtml(text) + '</div>' +
+    '</div>';
+  wrap.insertAdjacentHTML('beforeend', bubble);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+function openChat() {
+  chatOpen = true;
+  document.getElementById('chat-panel').classList.remove('hidden');
+  document.getElementById('chat-fab').classList.add('hidden');
+  if (chatHistory.length === 0) {
+    const name = (profile.name || '').trim();
+    appendChatBubble('bot', (name ? 'Hey ' + name + '! ' : 'Hey! ') + "I'm the ApplADay Helper — ask me anything about check-ins, your allergies, campus safety, or what to do in an emergency.");
+  }
+  renderChatSuggestions();
+  const input = document.getElementById('chat-input');
+  if (input) setTimeout(() => input.focus(), 200);
+}
+function closeChat() {
+  chatOpen = false;
+  document.getElementById('chat-panel').classList.add('hidden');
+  document.getElementById('chat-fab').classList.remove('hidden');
+}
+function sendChatText(text) {
+  const trimmed = (text || '').trim();
+  if (!trimmed) return;
+  appendChatBubble('user', trimmed);
+  chatHistory.push({ role: 'user', text: trimmed });
+  const input = document.getElementById('chat-input');
+  if (input) input.value = '';
+  const match = findChatAnswer(trimmed);
+  setTimeout(() => {
+    const answer = match ? match.answer : CHAT_FALLBACK;
+    appendChatBubble('bot', answer);
+    chatHistory.push({ role: 'bot', text: answer });
+    if (match && match.emergency) {
+      setTimeout(() => { closeChat(); openEmergencyModal(); }, 600);
+    }
+  }, 350);
+}
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  sendChatText(input ? input.value : '');
 }
 
 /* ============================= GLOBAL EVENT DELEGATION =============================
@@ -1321,7 +1736,21 @@ document.addEventListener('click', function (e) {
     case 'set-mealtime': setMealtime(value); break;
     case 'set-history-filter': setHistoryFilter(value); break;
     case 'delete-log': deleteLog(id); break;
+    case 'set-mood': setMood(id); break;
+    case 'set-map-filter': setMapFilter(value); break;
+    case 'find-nearby': findNearbyRestaurants(); break;
+    case 'open-chat': openChat(); break;
+    case 'close-chat': closeChat(); break;
+    case 'send-chat': sendChat(); break;
+    case 'chat-suggestion': sendChatText(value); break;
     default: break;
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target && e.target.id === 'chat-input') {
+    e.preventDefault();
+    sendChat();
   }
 });
 
@@ -1352,6 +1781,7 @@ document.addEventListener('input', function (e) {
 function startApp() {
   document.getElementById('onboarding-screen').classList.add('hidden');
   document.getElementById('main-app').classList.remove('hidden');
+  document.getElementById('chat-fab').classList.remove('hidden');
   document.getElementById('header-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   renderProfileNameInput();
   resetCheckin();
