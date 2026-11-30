@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="ApplADay — a campus food allergy companion for University of Maryland students.">
+<title>ApplADay — Campus Allergy Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Hand-written utility CSS (no external framework / no runtime dependency — guaranteed to render even fully offline) ===== */
+.bg-cream{background-color:rgb(250 249 245);}
+.text-cream{color:rgb(250 249 245);}
+.border-cream{border-color:rgb(250 249 245);}
+.bg-garlic{background-color:rgb(255 255 255);}
+.text-garlic{color:rgb(255 255 255);}
+.border-garlic{border-color:rgb(255 255 255);}
+.bg-mushroom{background-color:rgb(230 226 216);}
+.text-mushroom{color:rgb(230 226 216);}
+.border-mushroom{border-color:rgb(230 226 216);}
+.bg-kale{background-color:rgb(45 90 39);}
+.text-kale{color:rgb(45 90 39);}
+.border-kale{border-color:rgb(45 90 39);}
+.bg-celery{background-color:rgb(235 243 232);}
+.text-celery{color:rgb(235 243 232);}
+.border-celery{border-color:rgb(235 243 232);}
+.bg-turmeric{background-color:rgb(217 119 6);}
+.text-turmeric{color:rgb(217 119 6);}
+.border-turmeric{border-color:rgb(217 119 6);}
+.bg-tomato{background-color:rgb(200 62 55);}
+.text-tomato{color:rgb(200 62 55);}
+.border-tomato{border-color:rgb(200 62 55);}
+.bg-blush{background-color:rgb(253 242 242);}
+.text-blush{color:rgb(253 242 242);}
+.border-blush{border-color:rgb(253 242 242);}
+.bg-eggplant{background-color:rgb(30 36 30);}
+.text-eggplant{color:rgb(30 36 30);}
+.border-eggplant{border-color:rgb(30 36 30);}
+.bg-white{background-color:rgb(255 255 255);}
+.text-white{color:rgb(255 255 255);}
+.border-white{border-color:rgb(255 255 255);}
+.bg-cream\/90{background-color:rgb(250 249 245 / 0.9);}
+.text-cream\/90{color:rgb(250 249 245 / 0.9);}
+.border-cream\/90{border-color:rgb(250 249 245 / 0.9);}
+.bg-white\/15{background-color:rgb(255 255 255 / 0.15);}
+.text-white\/15{color:rgb(255 255 255 / 0.15);}
+.border-white\/15{border-color:rgb(255 255 255 / 0.15);}
+.bg-white\/90{background-color:rgb(255 255 255 / 0.9);}
+.text-white\/90{color:rgb(255 255 255 / 0.9);}
+.border-white\/90{border-color:rgb(255 255 255 / 0.9);}
+.bg-white\/80{background-color:rgb(255 255 255 / 0.8);}
+.text-white\/80{color:rgb(255 255 255 / 0.8);}
+.border-white\/80{border-color:rgb(255 255 255 / 0.8);}
+.bg-eggplant\/25{background-color:rgb(30 36 30 / 0.25);}
+.text-eggplant\/25{color:rgb(30 36 30 / 0.25);}
+.border-eggplant\/25{border-color:rgb(30 36 30 / 0.25);}
+.bg-eggplant\/30{background-color:rgb(30 36 30 / 0.3);}
+.text-eggplant\/30{color:rgb(30 36 30 / 0.3);}
+.border-eggplant\/30{border-color:rgb(30 36 30 / 0.3);}
+.bg-eggplant\/35{background-color:rgb(30 36 30 / 0.35);}
+.text-eggplant\/35{color:rgb(30 36 30 / 0.35);}
+.border-eggplant\/35{border-color:rgb(30 36 30 / 0.35);}
+.bg-eggplant\/40{background-color:rgb(30 36 30 / 0.4);}
+.text-eggplant\/40{color:rgb(30 36 30 / 0.4);}
+.border-eggplant\/40{border-color:rgb(30 36 30 / 0.4);}
+.bg-eggplant\/50{background-color:rgb(30 36 30 / 0.5);}
+.text-eggplant\/50{color:rgb(30 36 30 / 0.5);}
+.border-eggplant\/50{border-color:rgb(30 36 30 / 0.5);}
+.bg-eggplant\/55{background-color:rgb(30 36 30 / 0.55);}
+.text-eggplant\/55{color:rgb(30 36 30 / 0.55);}
+.border-eggplant\/55{border-color:rgb(30 36 30 / 0.55);}
+.bg-eggplant\/60{background-color:rgb(30 36 30 / 0.6);}
+.text-eggplant\/60{color:rgb(30 36 30 / 0.6);}
+.border-eggplant\/60{border-color:rgb(30 36 30 / 0.6);}
+.bg-eggplant\/65{background-color:rgb(30 36 30 / 0.65);}
+.text-eggplant\/65{color:rgb(30 36 30 / 0.65);}
+.border-eggplant\/65{border-color:rgb(30 36 30 / 0.65);}
+.bg-eggplant\/70{background-color:rgb(30 36 30 / 0.7);}
+.text-eggplant\/70{color:rgb(30 36 30 / 0.7);}
+.border-eggplant\/70{border-color:rgb(30 36 30 / 0.7);}
+.bg-turmeric\/30{background-color:rgb(217 119 6 / 0.3);}
+.text-turmeric\/30{color:rgb(217 119 6 / 0.3);}
+.border-turmeric\/30{border-color:rgb(217 119 6 / 0.3);}
+.bg-mushroom\/70{background-color:rgb(230 226 216 / 0.7);}
+.text-mushroom\/70{color:rgb(230 226 216 / 0.7);}
+.border-mushroom\/70{border-color:rgb(230 226 216 / 0.7);}
+.bg-kale\/0{background-color:rgb(45 90 39 / 0.0);}
+.text-kale\/0{color:rgb(45 90 39 / 0.0);}
+.border-kale\/0{border-color:rgb(45 90 39 / 0.0);}
+.bg-white\/75{background-color:rgb(255 255 255 / 0.75);}
+.text-white\/75{color:rgb(255 255 255 / 0.75);}
+.border-white\/75{border-color:rgb(255 255 255 / 0.75);}
+
+/* ===== LAYOUT ===== */
+.block{display:block}
+.flex{display:flex}
+.inline-flex{display:inline-flex}
+.grid{display:grid}
+.hidden{display:none !important}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.flex-shrink-0{flex-shrink:0}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-center{justify-content:center}
+.justify-between{justify-content:space-between}
+.justify-around{justify-content:space-around}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.relative{position:relative}
+.fixed{position:fixed}
+.sticky{position:sticky}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.inset-x-0{left:0;right:0}
+.top-0{top:0}
+.bottom-0{bottom:0}
+.bottom-24{bottom:6rem}
+.left-1\/2{left:50%}
+.z-20{z-index:20}
+.z-30{z-index:30}
+.z-50{z-index:50}
+.overflow-y-auto{overflow-y:auto}
+.min-h-screen{min-height:100vh}
+.min-w-0{min-width:0}
+.max-w-md{max-width:28rem}
+.max-w-\[85\%\]{max-width:85%}
+.mx-auto{margin-left:auto;margin-right:auto}
+.-translate-x-1\/2{transform:translateX(-50%)}
+.translate-y-4{transform:translateY(1rem)}
+.cursor-pointer{cursor:pointer}
+.text-center{text-align:center}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whitespace-nowrap{white-space:nowrap}
+.underline{text-decoration:underline}
+.italic{font-style:italic}
+.uppercase{text-transform:uppercase}
+.outline-none{outline:none}
+.pointer-events-none{pointer-events:none}
+
+/* ===== SIZING ===== */
+.w-6{width:1.5rem}.h-6{height:1.5rem}
+.w-8{width:2rem}.h-8{height:2rem}
+.w-9{width:2.25rem}.h-9{height:2.25rem}
+.w-16{width:4rem}.h-16{height:4rem}
+.w-full{width:100%}
+
+/* ===== SPACING: gap ===== */
+.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}
+.gap-3{gap:.75rem}.gap-4{gap:1rem}
+
+/* padding */
+.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}
+.px-1{padding-left:.25rem;padding-right:.25rem}
+.px-2{padding-left:.5rem;padding-right:.5rem}
+.px-2\.5{padding-left:.625rem;padding-right:.625rem}
+.px-3{padding-left:.75rem;padding-right:.75rem}
+.px-3\.5{padding-left:.875rem;padding-right:.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-7{padding-left:1.75rem;padding-right:1.75rem}
+.px-8{padding-left:2rem;padding-right:2rem}
+.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}
+.py-1{padding-top:.25rem;padding-bottom:.25rem}
+.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}
+.py-2{padding-top:.5rem;padding-bottom:.5rem}
+.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}
+.py-3{padding-top:.75rem;padding-bottom:.75rem}
+.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.py-6{padding-top:1.5rem;padding-bottom:1.5rem}
+.py-16{padding-top:4rem;padding-bottom:4rem}
+.pt-12{padding-top:3rem}
+.pt-2{padding-top:.5rem}
+.pt-4{padding-top:1rem}
+.pt-5{padding-top:1.25rem}
+.pb-3\.5{padding-bottom:.875rem}
+.pb-4{padding-bottom:1rem}
+.pb-6{padding-bottom:1.5rem}
+.pb-8{padding-bottom:2rem}
+.pb-28{padding-bottom:7rem}
+
+/* margin */
+.mt-1\.5{margin-top:.375rem}
+.mt-2{margin-top:.5rem}
+.mt-2\.5{margin-top:.625rem}
+.mt-4{margin-top:1rem}
+.mt-5{margin-top:1.25rem}
+.mt-6{margin-top:1.5rem}
+.mb-1{margin-bottom:.25rem}
+.mb-1\.5{margin-bottom:.375rem}
+.mb-2{margin-bottom:.5rem}
+.mb-2\.5{margin-bottom:.625rem}
+.mb-3{margin-bottom:.75rem}
+.mb-3\.5{margin-bottom:.875rem}
+.mb-4{margin-bottom:1rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-6{margin-bottom:1.5rem}
+.mb-7{margin-bottom:1.75rem}
+.mb-8{margin-bottom:2rem}
+.mb-10{margin-bottom:2.5rem}
+
+/* space-y (child gap) */
+.space-y-2\.5>*+*{margin-top:.625rem}
+.space-y-3>*+*{margin-top:.75rem}
+.space-y-4>*+*{margin-top:1rem}
+
+/* ===== BORDERS / RADIUS ===== */
+.border{border-width:1px;border-style:solid}
+.border-t{border-top-width:1px;border-top-style:solid}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.rounded-xl{border-radius:.75rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-\[1\.75rem\]{border-radius:1.75rem}
+
+/* ===== TYPOGRAPHY ===== */
+.text-xs{font-size:.75rem;line-height:1rem}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-5xl{font-size:3rem;line-height:1}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-\[13px\]{font-size:13px}
+.text-\[15px\]{font-size:15px}
+.text-\[26px\]{font-size:26px}
+.text-\[28px\]{font-size:28px}
+.font-medium{font-weight:500}
+.font-semibold{font-weight:600}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.leading-none{line-height:1}
+.leading-tight{line-height:1.25}
+.leading-relaxed{line-height:1.625}
+.tracking-tight{letter-spacing:-.025em}
+.tracking-wide{letter-spacing:.025em}
+.opacity-0{opacity:0}
+.opacity-75{opacity:.75}
+.opacity-90{opacity:.9}
+
+/* ===== EFFECTS ===== */
+.backdrop-blur-md{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.backdrop-blur-lg{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.duration-300{transition-duration:300ms}
+
+/* ===== INTERACTIVE STATES ===== */
+#onboarding-name:focus,#profile-name-input:focus{border-color:#2D5A27}
+select:focus{border-color:#2D5A27}
+.hover\:text-tomato:hover{color:#C83E37}
+
+/* ===== RESPONSIVE / MISC FIX ===== */
+button{font-family:inherit;cursor:pointer;background:none;border:none;text-align:inherit;-webkit-user-select:none;user-select:none}
+a{text-decoration:none}
+input,select{font-family:inherit}
+.focus\:border-kale:focus{border-color:#2D5A27}
+
+
+  html, body { background-color: #FAF9F5; font-family: 'Inter', sans-serif; color: #1E241E; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+  .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; }
+  select { -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E241E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.1rem; }
+  .pill-btn { transition: transform .12s ease, background-color .15s ease, color .15s ease, border-color .15s ease; touch-action: manipulation; }
+  .pill-btn:active { transform: scale(0.95); }
+  .press { transition: transform .12s ease; touch-action: manipulation; }
+  .press:active { transform: scale(0.96); }
+  .fade-in { animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .pop-in { animation: popIn .22s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes popIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+</style>
+</head>
+<body class="bg-cream text-eggplant">
+
+<div class="max-w-md mx-auto min-h-screen bg-cream relative flex flex-col" id="phone">
+
+  <!-- ===================== ONBOARDING ===================== -->
+  <div id="onboarding-screen" class="flex-1 flex flex-col safe-top">
+    <div class="px-7 pt-12 pb-4">
+      <div class="flex items-center gap-2 mb-6">
+        <svg viewBox="0 0 100 100" class="w-9 h-9" aria-hidden="true">
+          <path d="M50,32 C35,10 10,16 10,42 C10,66 29,86 50,86 C71,86 90,66 90,42 C90,16 65,10 50,32 Z" fill="#2D5A27"/>
+          <rect x="46" y="14" width="6" height="16" rx="3" fill="#1E241E" transform="rotate(14 49 22)"/>
+          <ellipse cx="63" cy="17" rx="11" ry="5.5" fill="#5B8C52" transform="rotate(-20 63 17)"/>
+          <g fill="#FAF9F5">
+            <rect x="44.5" y="46" width="11" height="28" rx="3"/>
+            <rect x="33" y="57.5" width="34" height="11" rx="3"/>
+          </g>
+        </svg>
+        <span class="font-display font-extrabold text-lg tracking-tight">ApplADay</span>
+      </div>
+      <h1 class="text-[28px] leading-tight font-display font-extrabold">Eat without the guesswork.</h1>
+      <p class="text-eggplant/60 mt-2.5 text-[15px] leading-relaxed">Check in before and after every meal — on campus, off campus, anywhere — no typing, just taps.</p>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-7 pb-4">
+      <label for="onboarding-name" class="block text-sm font-semibold mb-1.5 mt-2">What should we call you?</label>
+      <p class="text-xs text-eggplant/50 mb-2">Totally optional — just makes things feel a little more like yours.</p>
+      <input id="onboarding-name" type="text" maxlength="24" placeholder="e.g. Sohrab" class="w-full border border-mushroom rounded-2xl px-4 py-3.5 mb-7 bg-white outline-none focus:border-kale text-[15px]">
+
+      <label class="block text-sm font-semibold mb-1.5">Your allergies &amp; restrictions</label>
+      <p class="text-xs text-eggplant/50 mb-3">Tap everything that applies. Edit this anytime from Profile.</p>
+      <div id="onboarding-allergy-pills" class="flex flex-wrap gap-2 mb-10"></div>
+    </div>
+
+    <div class="px-7 pb-8 safe-bottom">
+      <button type="button" id="btn-start" data-action="complete-onboarding" class="press w-full bg-kale text-white font-display font-bold py-4 rounded-2xl text-[15px]">Start checking in</button>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APP ===================== -->
+  <div id="main-app" class="hidden flex-1 flex flex-col min-h-screen">
+
+    <header class="safe-top bg-cream/90 backdrop-blur-md border-b border-mushroom px-6 pt-4 pb-3.5 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2">
+        <svg viewBox="0 0 100 100" class="w-8 h-8" aria-hidden="true">
+          <path d="M50,32 C35,10 10,16 10,42 C10,66 29,86 50,86 C71,86 90,66 90,42 C90,16 65,10 50,32 Z" fill="#2D5A27"/>
+          <rect x="46" y="14" width="6" height="16" rx="3" fill="#1E241E" transform="rotate(14 49 22)"/>
+          <ellipse cx="63" cy="17" rx="11" ry="5.5" fill="#5B8C52" transform="rotate(-20 63 17)"/>
+          <g fill="#FAF9F5">
+            <rect x="44.5" y="46" width="11" height="28" rx="3"/>
+            <rect x="33" y="57.5" width="34" height="11" rx="3"/>
+          </g>
+        </svg>
+        <div>
+          <p class="text-[11px] text-eggplant/50 font-medium leading-none" id="header-date"></p>
+          <h1 class="text-base font-display font-extrabold leading-tight" id="header-title">Check-In</h1>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto pb-28">
+
+      <!-- TAB: CHECK-IN -->
+      <div id="tab-checkin" class="px-6 pt-5">
+        <div id="checkin-content"></div>
+      </div>
+
+      <!-- TAB: SAFE SPOTS -->
+      <div id="tab-safespots" class="hidden px-6 pt-5">
+        <p class="text-[15px] text-eggplant/60 mb-5 leading-relaxed">Everything about eating safely — on campus and anywhere else — matched to your profile.</p>
+
+        <div class="bg-white border border-mushroom rounded-3xl p-5 mb-5">
+          <h3 class="font-display font-bold text-[15px] mb-3">Before you head over</h3>
+          <select id="lookup-select" data-action="lookup-change" class="w-full border border-mushroom rounded-xl px-3.5 py-3 bg-cream text-sm font-medium outline-none mb-3">
+            <option value="">Pick a dining hall…</option>
+          </select>
+          <div id="lookup-result"></div>
+        </div>
+
+        <h3 class="font-display font-bold text-[15px] mb-3 mt-2">UMD dining halls</h3>
+        <div id="hall-stats" class="space-y-4"></div>
+
+        <h3 class="font-display font-bold text-[15px] mb-3 mt-6">Stations matching your profile</h3>
+        <div id="station-finder" class="space-y-3"></div>
+
+        <h3 class="font-display font-bold text-[15px] mb-3 mt-6">Eating safely anywhere</h3>
+        <p class="text-xs text-eggplant/50 mb-3 -mt-2 leading-relaxed">Off campus, traveling, or grabbing food with friends — these tips work wherever you are, matched to what you've saved in Profile.</p>
+        <div id="anywhere-tips" class="space-y-3"></div>
+
+        <div class="mt-5 mb-4 bg-white border border-turmeric/30 text-turmeric text-xs rounded-2xl p-4 leading-relaxed">
+          A match is not a safety guarantee. Check current menus and confirm ingredients and cross-contact with dining staff.
+        </div>
+      </div>
+
+      <!-- TAB: HISTORY -->
+      <div id="tab-history" class="hidden px-6 pt-5">
+        <div id="history-stats" class="grid grid-cols-3 gap-2.5 mb-5"></div>
+        <div id="history-filters" class="flex gap-2 mb-5"></div>
+        <div id="history-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB: PROFILE -->
+      <div id="tab-profile" class="hidden px-6 pt-5">
+        <div class="bg-white border border-mushroom rounded-3xl p-6 mb-4 flex items-center gap-4">
+          <div id="profile-avatar" class="w-16 h-16 rounded-full bg-kale text-white flex items-center justify-center text-2xl font-display font-bold flex-shrink-0">T</div>
+          <input id="profile-name-input" type="text" maxlength="24" data-action="name-input" class="flex-1 border border-mushroom rounded-2xl px-4 py-3 font-medium bg-cream outline-none focus:border-kale">
+        </div>
+
+        <div id="profile-stats" class="grid grid-cols-3 gap-2.5 mb-4"></div>
+
+        <div class="bg-white border border-mushroom rounded-3xl p-5 mb-4">
+          <h3 class="font-display font-bold text-[15px] mb-3">My allergies &amp; restrictions</h3>
+          <div id="profile-allergy-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="bg-white border border-mushroom rounded-3xl p-5 mb-4 space-y-2.5">
+          <h3 class="font-display font-bold text-[15px] mb-1">Your data</h3>
+          <button type="button" data-action="export-data" class="press w-full bg-cream border border-mushroom text-eggplant font-semibold py-3 rounded-2xl text-sm">⬇️ Export my data (JSON)</button>
+          <button type="button" data-action="load-demo" class="press w-full bg-celery text-kale font-semibold py-3 rounded-2xl text-sm">✨ Load 2-Week Sample Data</button>
+          <button type="button" data-action="reset-data" class="press w-full bg-blush text-tomato font-semibold py-3 rounded-2xl text-sm">🗑️ Clear all data</button>
+        </div>
+
+        <div class="bg-white border border-mushroom rounded-3xl p-5 mb-4">
+          <h3 class="font-display font-bold text-[15px] mb-2">In an emergency</h3>
+          <p class="text-xs text-eggplant/50 mb-3 leading-relaxed">Keep these handy. If you're struggling to breathe or your throat feels tight, don't wait — use your EpiPen and call for help, wherever you are.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="tel:911" class="press text-center bg-tomato text-white font-bold py-3 rounded-2xl text-sm">Call 911</a>
+            <a href="tel:3014053333" class="press text-center bg-eggplant text-white font-bold py-3 rounded-2xl text-sm">UMD Police</a>
+          </div>
+        </div>
+
+        <p class="text-center text-xs text-eggplant/40 pb-6">ApplADay · built for Terps, by Terps</p>
+      </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 inset-x-0 z-30">
+      <div class="max-w-md mx-auto bg-white/90 backdrop-blur-lg border-t border-mushroom safe-bottom">
+        <div class="flex justify-around items-center py-2.5">
+          <button type="button" id="nav-checkin" data-action="switch-tab" data-tab="checkin" class="press flex flex-col items-center gap-1 px-4 py-1 rounded-xl text-kale">
+            <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            <span class="text-[10px] font-semibold pointer-events-none">Check-In</span>
+          </button>
+          <button type="button" id="nav-safespots" data-action="switch-tab" data-tab="safespots" class="press flex flex-col items-center gap-1 px-4 py-1 rounded-xl text-eggplant/40">
+            <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+            <span class="text-[10px] font-semibold pointer-events-none">Safe Spots</span>
+          </button>
+          <button type="button" id="nav-history" data-action="switch-tab" data-tab="history" class="press flex flex-col items-center gap-1 px-4 py-1 rounded-xl text-eggplant/40">
+            <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            <span class="text-[10px] font-semibold pointer-events-none">History</span>
+          </button>
+          <button type="button" id="nav-profile" data-action="switch-tab" data-tab="profile" class="press flex flex-col items-center gap-1 px-4 py-1 rounded-xl text-eggplant/40">
+            <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975M15 7.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            <span class="text-[10px] font-semibold pointer-events-none">Profile</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- EMERGENCY MODAL -->
+  <div id="emergency-modal" role="alertdialog" aria-modal="true" aria-labelledby="emergency-title" aria-describedby="emergency-description" tabindex="-1" class="hidden fixed inset-0 z-50 bg-tomato flex flex-col safe-top safe-bottom">
+    <div class="flex-1 flex flex-col justify-center px-8 pop-in">
+      <div class="text-5xl mb-5">🚨</div>
+      <h2 id="emergency-title" class="text-white font-display font-extrabold text-[26px] leading-tight mb-3">Your safety comes first.</h2>
+      <p id="emergency-description" class="text-white/90 text-[15px] leading-relaxed mb-8">You flagged a severe symptom. If you carry an EpiPen, use it now. Then get help immediately — don't wait to see if it passes.</p>
+      <div class="space-y-3">
+        <a href="tel:911" class="press block text-center bg-white text-tomato font-display font-extrabold py-4 rounded-2xl text-lg">📞 Call 911</a>
+        <a href="tel:3014053333" class="press block text-center bg-eggplant text-white font-display font-extrabold py-4 rounded-2xl text-lg">📞 UMD Police · 301-405-3333</a>
+      </div>
+      <button type="button" data-action="close-emergency" class="press w-full text-center text-white/80 font-semibold py-4 mt-4 text-sm underline">I'm okay — someone is already helping me</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 bg-eggplant text-white text-sm font-medium px-5 py-3 rounded-2xl z-50 max-w-[85%] text-center opacity-0 translate-y-4 transition-all duration-300"></div>
+
+</div>
+
+<script>
+/* ============================= DATA ============================= */
+const ALLERGIES = [
+  { id: 'peanuts', label: 'Peanuts' },
+  { id: 'tree-nuts', label: 'Tree Nuts' },
+  { id: 'dairy', label: 'Dairy' },
+  { id: 'lactose', label: 'Lactose Intolerant' },
+  { id: 'gluten', label: 'Gluten / Celiac' },
+  { id: 'shellfish', label: 'Shellfish' },
+  { id: 'fish', label: 'Fish' },
+  { id: 'eggs', label: 'Eggs' },
+  { id: 'soy', label: 'Soy' },
+  { id: 'sesame', label: 'Sesame' },
+  { id: 'mustard', label: 'Mustard' },
+  { id: 'corn', label: 'Corn' },
+  { id: 'vegan', label: 'Vegan' },
+  { id: 'vegetarian', label: 'Vegetarian' },
+  { id: 'halal', label: 'Halal' },
+  { id: 'kosher', label: 'Kosher' }
+];
+
+const DINING_LOCATIONS = ['Yahentamitsi Dining Hall', '251 North', 'South Campus Dining Hall', 'Stamp Student Union', 'Off-Campus', 'Home', 'Other / Traveling'];
+const CAMPUS_HALLS = ['Yahentamitsi Dining Hall', '251 North', 'South Campus Dining Hall', 'Stamp Student Union'];
+
+const CAMPUS_COORDS = {
+  'Yahentamitsi Dining Hall': { lat: 38.9866, lng: -76.9429 },
+  '251 North': { lat: 38.9908, lng: -76.9371 },
+  'South Campus Dining Hall': { lat: 38.9838, lng: -76.9412 },
+  'Stamp Student Union': { lat: 38.9869, lng: -76.9398 }
+};
+
+const SYMPTOMS = [
+  { id: 'stomach', label: 'Stomach Pain', severe: false },
+  { id: 'hives', label: 'Hives', severe: false },
+  { id: 'swelling', label: 'Swelling', severe: true },
+  { id: 'vomiting', label: 'Vomiting', severe: false },
+  { id: 'breathing', label: 'Trouble Breathing', severe: true }
+];
+
+const HALL_INFO = [
+  { name: 'Yahentamitsi Dining Hall', subtitle: 'North Campus · All-You-Care-to-Eat', desc: 'UMD Dining lists a certified gluten-free station here. Check the current menu for other dietary needs.' },
+  { name: '251 North', subtitle: 'North Campus · All-You-Care-to-Eat', desc: 'Home to the certified Purple Zone and a halal station. Ask the chef about your specific dietary needs.' },
+  { name: 'South Campus Dining Hall', subtitle: 'South Campus · All-You-Care-to-Eat', desc: 'The Purple Zone here serves food from the 251 North Purple Zone. Look for menu labels at other stations.' },
+  { name: 'Stamp Student Union', subtitle: 'Food Court · Multiple Vendors', desc: "A mix of national chains and local favorites — great variety, but every vendor runs its own kitchen. Worth a quick ask at the counter before you order, every time." }
+];
+
+const PURPLE_ZONE_COVERAGE = ['peanuts', 'tree-nuts', 'dairy', 'lactose', 'gluten', 'shellfish', 'fish', 'soy', 'eggs', 'sesame'];
+const SAFE_STATIONS = [
+  { station: 'The Purple Zone', hall: '251 North', desc: 'UMD Dining lists this station as certified free from nine common food allergens.', covers: PURPLE_ZONE_COVERAGE },
+  { station: 'The Purple Zone', hall: 'South Campus Dining Hall', desc: 'Serves food prepared at the 251 North Purple Zone.', covers: PURPLE_ZONE_COVERAGE },
+  { station: 'Good Food / Gluten Free', hall: 'Yahentamitsi Dining Hall', desc: 'UMD Dining lists this station as certified gluten-free.', covers: ['gluten'] },
+  { station: 'Halal Station', hall: '251 North', desc: 'Check the posted halal labels and confirm ingredients with the chef.', covers: ['halal'] },
+  { station: 'Roma Vegan Salads and Panini', hall: 'South Campus Dining Hall', desc: 'Look for vegan labels on individual items; sides and toppings vary.', covers: ['vegan', 'vegetarian'] }
+];
+
+const GENERAL_TIPS = {
+  'peanuts': "Ask if the fryer oil or sauces are shared with anything containing peanuts — cross-contact from shared oil is the #1 hidden risk.",
+  'tree-nuts': "Watch for pesto, baked goods, and 'may contain tree nuts' labels — almonds, cashews, and walnuts hide in sauces and garnishes.",
+  'dairy': "Butter and cream show up in sauces that don't sound dairy at all — always ask what the base of a sauce or soup is.",
+  'lactose': "Ask whether a dish is made with cream, butter, or milk — most kitchens can sub a plant-based option if you ask before ordering.",
+  'gluten': "Ask if the kitchen has a dedicated gluten-free fryer and prep surface — shared equipment is the most common source of cross-contact, not the recipe itself.",
+  'shellfish': "Fish sauce, oyster sauce, and shared fryers are common hidden sources — always ask directly rather than assuming a dish is shellfish-free.",
+  'fish': "Worcestershire sauce, Caesar dressing, and some broths contain fish or anchovy — always ask about sauces and stocks.",
+  'eggs': "Mayonnaise, baked goods, and breading often contain egg — ask before ordering anything fried or baked.",
+  'soy': "Soy sauce, tofu, and edamame are obvious, but soy lecithin also hides in packaged and fried foods — check labels when you can.",
+  'sesame': "Sesame oil and tahini are common in dressings and marinades even when the dish doesn't look Middle Eastern or Asian — always ask.",
+  'mustard': "Mustard hides in dressings, marinades, and condiments far beyond the bottle itself — ask what's in the sauce.",
+  'corn': "Corn starch and corn syrup show up in sauces, breading, and thickeners — ask if a sauce is thickened with corn starch.",
+  'vegan': "Ask if butter, honey, or fish sauce sneak into 'vegetable' dishes — restaurants sometimes use animal products in bases without listing them.",
+  'vegetarian': "Broths and sauces are the usual surprise — ask if soups or rice are made with a meat-based stock.",
+  'halal': "Ask how meat is sourced and whether alcohol-based extracts are used in sauces or marinades.",
+  'kosher': "Ask about ingredient sourcing and whether meat and dairy are prepared on separate equipment."
+};
+
+/* ============================= STATE ============================= */
+const PROFILE_KEY = 'appladay_profile_v3';
+const LOGS_KEY = 'appladay_logs_v3';
+
+let profile = { name: '', allergies: [], onboarded: false };
+let logs = [];
+let currentTab = 'checkin';
+let historyFilter = 'all';
+let toastTimer = null;
+let emergencySymptom = null;
+
+let checkinState = {
+  step: 1,
+  status: null,
+  symptoms: new Set(),
+  location: null,
+  locationSource: 'auto',
+  mealType: 'Lunch',
+  coords: null,
+  locating: false
+};
+
+/* ============================= STORAGE ============================= */
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (raw) profile = Object.assign(profile, JSON.parse(raw));
+  } catch (e) { /* ignore corrupt data */ }
+}
+function saveProfile() {
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) { /* storage unavailable */ }
+}
+function loadLogs() {
+  try {
+    const raw = localStorage.getItem(LOGS_KEY);
+    logs = raw ? JSON.parse(raw) : [];
+  } catch (e) { logs = []; }
+}
+function saveLogs() {
+  try { localStorage.setItem(LOGS_KEY, JSON.stringify(logs)); } catch (e) { /* storage unavailable */ }
+}
+
+/* ============================= UTIL ============================= */
+function escapeHtml(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+function escapeAttr(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+function allergyLabel(id) {
+  const a = ALLERGIES.find(x => x.id === id);
+  return a ? a.label : id;
+}
+function symptomLabel(id) {
+  const s = SYMPTOMS.find(x => x.id === id);
+  return s ? s.label : id;
+}
+function haversineMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function autoMealType() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 10) return 'Breakfast';
+  if (h >= 10 && h < 15) return 'Lunch';
+  if (h >= 15 && h < 21) return 'Dinner';
+  return 'Late Night';
+}
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  requestAnimationFrame(() => t.classList.remove('opacity-0', 'translate-y-4'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.classList.add('opacity-0', 'translate-y-4');
+    setTimeout(() => t.classList.add('hidden'), 300);
+  }, 2200);
+}
+function openEmergencyModal(symptomId) {
+  emergencySymptom = symptomId;
+  const modal = document.getElementById('emergency-modal');
+  modal.classList.remove('hidden');
+  document.getElementById('main-app').inert = true;
+  document.body.style.overflow = 'hidden';
+  modal.focus();
+}
+function closeEmergencyModal() {
+  document.getElementById('emergency-modal').classList.add('hidden');
+  document.getElementById('main-app').inert = false;
+  document.body.style.overflow = '';
+  document.querySelector('[data-action="toggle-symptom"][data-id="' + emergencySymptom + '"]')?.focus();
+  emergencySymptom = null;
+}
+
+/* ============================= ONBOARDING / ALLERGY PILLS ============================= */
+function renderAllergyPills(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const focusedId = el.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+  el.innerHTML = ALLERGIES.map(a => {
+    const active = profile.allergies.includes(a.id);
+    const cls = active ? 'bg-kale text-white border-kale' : 'bg-white text-eggplant/70 border-mushroom';
+    return '<button type="button" data-action="toggle-allergy" data-id="' + a.id + '" aria-pressed="' + active + '" class="pill-btn px-4 py-2.5 rounded-full border text-sm font-semibold ' + cls + '">' + escapeHtml(a.label) + '</button>';
+  }).join('');
+  if (focusedId) el.querySelector('[data-id="' + focusedId + '"]')?.focus({ preventScroll: true });
+}
+function toggleAllergy(id) {
+  const idx = profile.allergies.indexOf(id);
+  if (idx > -1) profile.allergies.splice(idx, 1);
+  else profile.allergies.push(id);
+  saveProfile();
+  renderAllergyPills('onboarding-allergy-pills');
+  renderAllergyPills('profile-allergy-pills');
+  if (currentTab === 'safespots') renderSafeSpots();
+}
+function completeOnboarding() {
+  const nameInput = document.getElementById('onboarding-name');
+  profile.name = nameInput ? nameInput.value.trim() : '';
+  profile.onboarded = true;
+  saveProfile();
+  startApp();
+}
+
+/* ============================= TABS ============================= */
+const TAB_TITLES = { checkin: 'Check-In', safespots: 'Safe Spots', history: 'History', profile: 'Profile' };
+
+function switchTab(tab) {
+  currentTab = tab;
+  ['checkin', 'safespots', 'history', 'profile'].forEach(t => {
+    const panel = document.getElementById('tab-' + t);
+    const navBtn = document.getElementById('nav-' + t);
+    panel.classList.toggle('hidden', t !== tab);
+    navBtn.classList.toggle('text-kale', t === tab);
+    navBtn.classList.toggle('text-eggplant/40', t !== tab);
+  });
+  document.getElementById('header-title').textContent = TAB_TITLES[tab];
+  if (tab === 'checkin') renderCheckIn();
+  if (tab === 'safespots') renderSafeSpots();
+  if (tab === 'history') renderHistory();
+  if (tab === 'profile') renderProfile();
+}
+
+/* ============================= CHECK-IN FLOW ============================= */
+function resetCheckin() {
+  const keepLocation = checkinState.location;
+  const keepSource = checkinState.locationSource;
+  const keepCoords = checkinState.coords;
+  checkinState = {
+    step: 1, status: null, symptoms: new Set(),
+    location: keepLocation, locationSource: keepSource,
+    mealType: autoMealType(), coords: keepCoords, locating: false
+  };
+}
+
+function detectLocation() {
+  checkinState.locating = true;
+  if (currentTab === 'checkin') renderCheckIn();
+  if (!('geolocation' in navigator)) {
+    if (checkinState.locationSource !== 'manual') checkinState.location = 'Off-Campus';
+    checkinState.locating = false;
+    checkinState.locationSource = checkinState.locationSource === 'manual' ? 'manual' : 'unavailable';
+    if (currentTab === 'checkin') renderCheckIn();
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      checkinState.locating = false;
+      if (checkinState.locationSource === 'manual') return;
+      const { latitude, longitude } = pos.coords;
+      checkinState.coords = { lat: latitude, lng: longitude };
+      let nearest = null, nearestDist = Infinity;
+      Object.keys(CAMPUS_COORDS).forEach(name => {
+        const c = CAMPUS_COORDS[name];
+        const d = haversineMeters(latitude, longitude, c.lat, c.lng);
+        if (d < nearestDist) { nearestDist = d; nearest = name; }
+      });
+      checkinState.location = (nearest && nearestDist < 350) ? nearest : 'Off-Campus';
+      checkinState.locationSource = 'auto';
+      if (currentTab === 'checkin') renderCheckIn();
+    },
+    () => {
+      checkinState.locating = false;
+      if (checkinState.locationSource === 'manual') return;
+      checkinState.location = 'Off-Campus';
+      checkinState.locationSource = 'unavailable';
+      if (currentTab === 'checkin') renderCheckIn();
+    },
+    { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+  );
+}
+
+function setLocation(name) {
+  checkinState.location = name;
+  checkinState.locationSource = 'manual';
+  checkinState.locating = false;
+  renderCheckIn();
+}
+function setMealtime(m) {
+  checkinState.mealType = m;
+  renderCheckIn();
+}
+
+function contextBarHtml() {
+  const locLabel = checkinState.locating ? 'Finding you…' : (checkinState.location || 'Set a location');
+  const sourceTag = checkinState.locationSource === 'auto' ? 'GPS'
+    : checkinState.locationSource === 'manual' ? 'Manual'
+    : checkinState.locating ? '…' : 'No GPS';
+  const meals = ['Breakfast', 'Lunch', 'Dinner', 'Late Night'];
+  const mealPills = meals.map(m => {
+    const active = checkinState.mealType === m;
+    const cls = active ? 'bg-kale text-white border-kale' : 'bg-cream text-eggplant/60 border-mushroom';
+    return '<button type="button" data-action="set-mealtime" data-value="' + m + '" class="pill-btn text-xs font-semibold px-2.5 py-1.5 rounded-full border ' + cls + '">' + m + '</button>';
+  }).join('');
+  const placeholder = checkinState.location ? '' : '<option value="" disabled selected>Set a location</option>';
+  const options = placeholder + DINING_LOCATIONS.map(l => '<option value="' + escapeAttr(l) + '"' + (checkinState.location === l ? ' selected' : '') + '>' + escapeHtml(l) + '</option>').join('');
+
+  return (
+    '<div class="bg-white border border-mushroom rounded-2xl p-4 mb-4 fade-in">' +
+      '<div class="flex items-center justify-between mb-3.5">' +
+        '<span class="text-[11px] font-bold text-eggplant/50 uppercase tracking-wide">Meal time</span>' +
+        '<div class="flex gap-1.5">' + mealPills + '</div>' +
+      '</div>' +
+      '<div class="flex items-center justify-between gap-3">' +
+        '<div class="flex items-center gap-2 text-sm min-w-0">' +
+          '<span class="text-base flex-shrink-0">📍</span>' +
+          '<span class="font-semibold truncate">' + escapeHtml(locLabel) + '</span>' +
+          '<span class="text-[10px] text-eggplant/50 border border-mushroom rounded-full px-2 py-0.5 flex-shrink-0">' + sourceTag + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<select data-action="set-location" class="w-full mt-2.5 text-xs border border-mushroom rounded-xl px-3 py-2 bg-cream outline-none font-medium">' + options + '</select>' +
+    '</div>'
+  );
+}
+
+function quickLookupHtml() {
+  const options = CAMPUS_HALLS.map(h => '<option value="' + escapeAttr(h) + '">' + escapeHtml(h) + '</option>').join('');
+  return (
+    '<div class="bg-white border border-mushroom rounded-2xl p-4 mb-4 fade-in">' +
+      '<p class="text-[11px] font-bold text-eggplant/50 uppercase tracking-wide mb-2.5">Before you eat</p>' +
+      '<select data-action="go-to-lookup" class="w-full border border-mushroom rounded-xl px-3 py-2.5 bg-cream text-sm font-medium outline-none">' +
+        '<option value="">Where are you headed? Get allergen info →</option>' + options +
+      '</select>' +
+    '</div>'
+  );
+}
+function goToLookup(hallName) {
+  if (!hallName) return;
+  switchTab('safespots');
+  const sel = document.getElementById('lookup-select');
+  sel.value = hallName;
+  renderLookupResult(hallName);
+}
+
+function renderCheckIn() {
+  const c = document.getElementById('checkin-content');
+  let html = '';
+
+  if (checkinState.step === 1) {
+    html +=
+      '<button type="button" data-action="go-to-step2" class="bg-kale rounded-[1.75rem] p-7 text-white press w-full text-left fade-in">' +
+        '<p class="text-sm opacity-75 mb-1 font-medium">Quick check-in</p>' +
+        '<h2 class="text-2xl font-display font-extrabold mb-3 leading-tight">How was your meal?</h2>' +
+        '<p class="text-[15px] opacity-90 leading-relaxed">Three taps, ten seconds — no typing required.</p>' +
+        '<div class="mt-5 inline-flex items-center gap-2 bg-white/15 rounded-full px-4 py-2 text-sm font-semibold">Tap to start →</div>' +
+      '</button>' +
+      '<div class="mt-4">' + contextBarHtml() + '</div>' +
+      quickLookupHtml();
+  } else if (checkinState.step === 2) {
+    html += '<p class="text-[11px] font-bold text-kale uppercase tracking-wide mb-3">Step 2 of 3</p>';
+    html += contextBarHtml();
+    html +=
+      '<div class="fade-in">' +
+        '<h2 class="text-xl font-display font-bold mb-1">How did it go?</h2>' +
+        '<p class="text-sm text-eggplant/55 mb-5">Pick the one that matches your meal.</p>' +
+        '<div class="space-y-3">' +
+          '<button type="button" data-action="choose-status" data-value="safe" class="press w-full bg-kale text-white font-display font-bold py-6 rounded-3xl text-lg flex items-center justify-center gap-2">✅ Safe Meal</button>' +
+          '<button type="button" data-action="choose-status" data-value="trigger" class="press w-full bg-tomato text-white font-display font-bold py-6 rounded-3xl text-lg flex items-center justify-center gap-2">⚠️ Trigger / Reaction</button>' +
+        '</div>' +
+        '<button type="button" data-action="back-to-step1" class="mt-5 text-sm text-eggplant/50 font-semibold w-full text-center">← Cancel</button>' +
+      '</div>';
+  } else if (checkinState.step === 3 && checkinState.status === 'safe') {
+    html += '<p class="text-[11px] font-bold text-kale uppercase tracking-wide mb-3">Step 3 of 3</p>';
+    html += contextBarHtml();
+    html +=
+      '<div class="fade-in text-center bg-white border border-mushroom rounded-3xl p-7">' +
+        '<div class="text-5xl mb-3">🎉</div>' +
+        '<h2 class="text-xl font-display font-bold mb-1">Nice — logging a safe meal</h2>' +
+        '<p class="text-sm text-eggplant/55 mb-6">' + escapeHtml(checkinState.mealType) + ' · ' + escapeHtml(checkinState.location || 'Unknown') + '</p>' +
+        '<button type="button" data-action="confirm-safe" class="press w-full bg-eggplant text-white font-display font-bold py-4 rounded-2xl text-lg">Confirm Safe Meal</button>' +
+      '</div>';
+  } else if (checkinState.step === 3 && checkinState.status === 'trigger') {
+    html += '<p class="text-[11px] font-bold text-tomato uppercase tracking-wide mb-3">Step 3 of 3</p>';
+    html += contextBarHtml();
+    const pills = SYMPTOMS.map(s => {
+      const active = checkinState.symptoms.has(s.id);
+      const cls = active ? 'bg-tomato text-white border-tomato' : 'bg-cream text-eggplant/70 border-mushroom';
+      return '<button type="button" data-action="toggle-symptom" data-id="' + s.id + '" class="pill-btn border rounded-2xl py-3 text-sm font-medium ' + cls + '">' + s.label + '</button>';
+    }).join('');
+    html +=
+      '<div class="fade-in bg-white border border-mushroom rounded-3xl p-6">' +
+        '<h2 class="text-xl font-display font-bold mb-1">Sorry to hear that 💛</h2>' +
+        '<p class="text-sm text-eggplant/55 mb-4">What are you feeling? Tap everything that applies.</p>' +
+        '<div class="grid grid-cols-2 gap-2 mb-5">' + pills + '</div>' +
+        '<div class="bg-white border border-turmeric/30 text-turmeric text-xs rounded-2xl p-3.5 mb-5 leading-relaxed">Trouble breathing or real swelling? Use your EpiPen if it\'s prescribed, and call 911 or UMD Police (301-405-3333) right away.</div>' +
+        '<button type="button" data-action="log-reaction" class="press w-full bg-eggplant text-white font-display font-bold py-4 rounded-2xl text-lg">Log Reaction</button>' +
+      '</div>';
+  }
+
+  c.innerHTML = html;
+}
+
+function goToStep2() {
+  checkinState.step = 2;
+  if (!checkinState.coords && !checkinState.locating && checkinState.locationSource !== 'manual') detectLocation();
+  renderCheckIn();
+}
+function backToStep1() { resetCheckin(); renderCheckIn(); }
+function chooseStatus(status) {
+  checkinState.status = status;
+  checkinState.step = 3;
+  checkinState.symptoms = new Set();
+  renderCheckIn();
+}
+function toggleSymptom(id) {
+  const selected = !checkinState.symptoms.has(id);
+  if (selected) {
+    checkinState.symptoms.add(id);
+  } else {
+    checkinState.symptoms.delete(id);
+  }
+  renderCheckIn();
+  if (selected && SYMPTOMS.some(symptom => symptom.id === id && symptom.severe)) openEmergencyModal(id);
+}
+function saveLogEntry(status, symptomIds) {
+  logs.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    timestamp: new Date().toISOString(),
+    mealType: checkinState.mealType,
+    location: checkinState.location || 'Unknown',
+    status: status,
+    symptoms: symptomIds || []
+  });
+  saveLogs();
+}
+function confirmSafeMeal() {
+  saveLogEntry('safe', []);
+  showToast('Nice — logged as safe 🍏');
+  resetCheckin();
+  renderCheckIn();
+}
+function logReaction() {
+  if (checkinState.symptoms.size === 0) { showToast('Pick at least one symptom first'); return; }
+  saveLogEntry('trigger', Array.from(checkinState.symptoms));
+  showToast('Logged — take care of yourself 💛');
+  resetCheckin();
+  renderCheckIn();
+}
+
+/* ============================= SAFE SPOTS TAB ============================= */
+function hallSafetyStats(hallName) {
+  const hallLogs = logs.filter(l => l.location === hallName);
+  const total = hallLogs.length;
+  const safe = hallLogs.filter(l => l.status === 'safe').length;
+  return { total: total, safe: safe, trigger: total - safe, pct: total ? Math.round((safe / total) * 100) : null };
+}
+function pctColor(pct) {
+  if (pct === null) return 'text-eggplant/50';
+  if (pct >= 85) return 'text-kale';
+  if (pct >= 60) return 'text-turmeric';
+  return 'text-tomato';
+}
+function stationMatchesProfile(station) {
+  return profile.allergies.every(allergy => station.covers.includes(allergy));
+}
+function renderLookupResult(hallName) {
+  const result = document.getElementById('lookup-result');
+  if (!hallName) { result.innerHTML = ''; return; }
+  const info = HALL_INFO.find(s => s.name === hallName);
+  const stations = SAFE_STATIONS.filter(station => station.hall === hallName && stationMatchesProfile(station));
+  const stats = hallSafetyStats(hallName);
+  const matched = stations.length ? profile.allergies : [];
+
+  result.innerHTML =
+    '<div class="bg-cream border border-mushroom rounded-2xl p-4 fade-in">' +
+      '<div class="flex items-center justify-between mb-2">' +
+        '<h4 class="font-display font-bold text-sm">' + escapeHtml(hallName) + '</h4>' +
+        (stats.total ? '<span class="text-[11px] font-bold ' + pctColor(stats.pct) + '">' + stats.pct + '% logged safe (' + stats.total + ' visits)</span>' : '<span class="text-[11px] text-eggplant/45">No history yet</span>') +
+      '</div>' +
+      '<p class="text-xs text-eggplant/65 leading-relaxed mb-3">' + (info ? escapeHtml(info.desc) : 'Ask staff about allergen handling here.') + '</p>' +
+      (matched.length ? '<div class="flex flex-wrap gap-1.5 mb-2">' + matched.map(t => '<span class="text-[10px] font-bold px-2 py-1 rounded-full bg-celery text-kale">✓ ' + escapeHtml(allergyLabel(t)) + '</span>').join('') + '</div>' : '') +
+      (stations.length ? stations.map(st => '<div class="mt-2 pt-2 border-t border-mushroom/70"><p class="text-xs font-bold">' + escapeHtml(st.station) + '</p><p class="text-[11px] text-eggplant/60 leading-relaxed">' + escapeHtml(st.desc) + '</p></div>').join('')
+        : '<p class="text-xs text-eggplant/45 italic">No matching stations listed here. Ask dining staff.</p>') +
+    '</div>';
+}
+function renderSafeSpots() {
+  const select = document.getElementById('lookup-select');
+  if (select.options.length <= 1) {
+    select.innerHTML = '<option value="">Pick a dining hall…</option>' + CAMPUS_HALLS.map(h => '<option value="' + escapeAttr(h) + '">' + escapeHtml(h) + '</option>').join('');
+  }
+  renderLookupResult(select.value);
+
+  const relevant = SAFE_STATIONS.filter(stationMatchesProfile);
+  const hallsEl = document.getElementById('hall-stats');
+  hallsEl.innerHTML = HALL_INFO.map(spot => {
+    const stats = hallSafetyStats(spot.name);
+    const tags = [...new Set(SAFE_STATIONS.filter(station => station.hall === spot.name).flatMap(station => station.covers))];
+    const tagsHtml = tags.length
+      ? tags.map(t => {
+          const match = profile.allergies.includes(t) && relevant.some(station => station.hall === spot.name && station.covers.includes(t));
+          return '<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ' + (match ? 'bg-celery text-kale' : 'bg-cream text-eggplant/50') + '">' + (match ? '✓ ' : '') + escapeHtml(allergyLabel(t)) + '</span>';
+        }).join('')
+      : '<span class="text-[11px] text-eggplant/45 italic">Varies by vendor — ask staff</span>';
+    const mapsQuery = encodeURIComponent(spot.name + ' University of Maryland College Park');
+    return (
+      '<div class="bg-white border border-mushroom rounded-3xl p-5">' +
+        '<div class="flex items-start justify-between mb-1 gap-2">' +
+          '<h3 class="font-display font-bold text-base">' + escapeHtml(spot.name) + '</h3>' +
+          '<a href="https://www.google.com/maps/search/?api=1&query=' + mapsQuery + '" target="_blank" rel="noopener" class="press text-xs font-bold text-kale whitespace-nowrap">Directions ↗</a>' +
+        '</div>' +
+        '<p class="text-xs text-eggplant/50 mb-2">' + escapeHtml(spot.subtitle) + '</p>' +
+        '<p class="text-sm text-eggplant/70 mb-3 leading-relaxed">' + escapeHtml(spot.desc) + '</p>' +
+        (stats.total ? '<p class="text-xs font-bold ' + pctColor(stats.pct) + ' mb-2.5">' + stats.pct + '% safe across your last ' + stats.total + ' visit' + (stats.total > 1 ? 's' : '') + '</p>' : '') +
+        '<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>' +
+      '</div>'
+    );
+  }).join('');
+
+  const stationsEl = document.getElementById('station-finder');
+  stationsEl.innerHTML = relevant.length
+    ? relevant.map(st =>
+        '<div class="bg-white border border-mushroom rounded-2xl p-4">' +
+          '<div class="flex items-center justify-between mb-1">' +
+            '<p class="font-bold text-sm">' + escapeHtml(st.station) + '</p>' +
+            '<span class="text-[10px] font-semibold text-eggplant/50">' + escapeHtml(st.hall) + '</span>' +
+          '</div>' +
+          '<p class="text-xs text-eggplant/60 leading-relaxed mb-2">' + escapeHtml(st.desc) + '</p>' +
+          '<div class="flex flex-wrap gap-1.5">' + st.covers.map(c => '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ' + (profile.allergies.includes(c) ? 'bg-celery text-kale' : 'bg-cream text-eggplant/50') + '">' + escapeHtml(allergyLabel(c)) + '</span>').join('') + '</div>' +
+        '</div>'
+      ).join('')
+    : '<p class="text-sm text-eggplant/45 italic">No stations match all your selections. Ask dining staff about other options.</p>';
+
+  const tipsEl = document.getElementById('anywhere-tips');
+  const myTips = profile.allergies.filter(a => GENERAL_TIPS[a]);
+  tipsEl.innerHTML = myTips.length
+    ? myTips.map(a =>
+        '<div class="bg-white border border-mushroom rounded-2xl p-4">' +
+          '<p class="font-bold text-sm mb-1">' + escapeHtml(allergyLabel(a)) + '</p>' +
+          '<p class="text-xs text-eggplant/65 leading-relaxed">' + escapeHtml(GENERAL_TIPS[a]) + '</p>' +
+        '</div>'
+      ).join('')
+    : '<p class="text-sm text-eggplant/45 italic">Add allergies in your Profile to get general tips for eating out anywhere.</p>';
+}
+
+/* ============================= HISTORY TAB ============================= */
+function renderHistory() {
+  const total = logs.length;
+  const safeCount = logs.filter(l => l.status === 'safe').length;
+  const triggerCount = total - safeCount;
+  const pct = total ? Math.round((safeCount / total) * 100) : 0;
+
+  document.getElementById('history-stats').innerHTML =
+    '<div class="bg-white border border-mushroom rounded-2xl p-3.5 text-center"><p class="text-xl font-display font-extrabold">' + total + '</p><p class="text-[10px] text-eggplant/50 font-semibold">Check-Ins</p></div>' +
+    '<div class="bg-white border border-mushroom rounded-2xl p-3.5 text-center"><p class="text-xl font-display font-extrabold text-kale">' + pct + '%</p><p class="text-[10px] text-eggplant/50 font-semibold">Safe Rate</p></div>' +
+    '<div class="bg-white border border-mushroom rounded-2xl p-3.5 text-center"><p class="text-xl font-display font-extrabold text-tomato">' + triggerCount + '</p><p class="text-[10px] text-eggplant/50 font-semibold">Triggers</p></div>';
+
+  const filters = [['all', 'All'], ['safe', 'Safe'], ['trigger', 'Triggers']];
+  document.getElementById('history-filters').innerHTML = filters.map(f =>
+    '<button type="button" data-action="set-history-filter" data-value="' + f[0] + '" class="press text-xs font-bold px-4 py-2 rounded-full border ' + (historyFilter === f[0] ? 'bg-eggplant text-white border-eggplant' : 'bg-white text-eggplant/55 border-mushroom') + '">' + f[1] + '</button>'
+  ).join('');
+
+  const filtered = logs.filter(l => historyFilter === 'all' || l.status === historyFilter);
+  const listEl = document.getElementById('history-list');
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="text-center text-eggplant/45 text-sm py-16">No check-ins yet. Log your first meal on the Check-In tab!</div>';
+    return;
+  }
+  listEl.innerHTML = filtered.map(log => {
+    const isSafe = log.status === 'safe';
+    const symptomsHtml = (!isSafe && log.symptoms && log.symptoms.length)
+      ? '<div class="flex flex-wrap gap-1 mt-1.5">' + log.symptoms.map(sid => '<span class="text-[10px] bg-blush text-tomato font-semibold px-2 py-0.5 rounded-full">' + escapeHtml(symptomLabel(sid)) + '</span>').join('') + '</div>'
+      : '';
+    return (
+      '<div class="bg-white border border-mushroom rounded-2xl p-4 flex items-start justify-between gap-3">' +
+        '<div class="flex items-start gap-3 min-w-0">' +
+          '<div class="w-9 h-9 rounded-full flex items-center justify-center text-lg flex-shrink-0 ' + (isSafe ? 'bg-celery' : 'bg-blush') + '">' + (isSafe ? '✅' : '⚠️') + '</div>' +
+          '<div class="min-w-0">' +
+            '<p class="font-semibold text-sm truncate">' + escapeHtml(log.mealType) + ' · ' + escapeHtml(log.location) + '</p>' +
+            '<p class="text-xs text-eggplant/50">' + fmtDateTime(log.timestamp) + '</p>' +
+            symptomsHtml +
+          '</div>' +
+        '</div>' +
+        '<button type="button" data-action="delete-log" data-id="' + escapeAttr(log.id) + '" class="press text-eggplant/35 hover:text-tomato text-sm px-1 flex-shrink-0" aria-label="Delete entry">✕</button>' +
+      '</div>'
+    );
+  }).join('');
+}
+function setHistoryFilter(f) { historyFilter = f; renderHistory(); }
+function deleteLog(id) {
+  if (!confirm('Delete this check-in log?')) return;
+  logs = logs.filter(l => l.id !== id);
+  saveLogs();
+  renderHistory();
+  if (currentTab === 'safespots') renderSafeSpots();
+}
+
+/* ============================= PROFILE TAB ============================= */
+function renderProfileNameInput() {
+  const input = document.getElementById('profile-name-input');
+  if (input) input.value = profile.name || '';
+}
+function updateName(val) {
+  profile.name = val;
+  saveProfile();
+  renderProfileAvatar();
+}
+function renderProfileAvatar() {
+  const el = document.getElementById('profile-avatar');
+  if (!el) return;
+  const name = (profile.name || '').trim();
+  el.textContent = name ? name.charAt(0).toUpperCase() : 'T';
+}
+function renderProfile() {
+  renderProfileAvatar();
+  renderProfileNameInput();
+  const total = logs.length;
+  const triggerCount = logs.filter(l => l.status === 'trigger').length;
+  const topLocationMap = {};
+  logs.forEach(l => { topLocationMap[l.location] = (topLocationMap[l.location] || 0) + 1; });
+  const topEntry = Object.entries(topLocationMap).sort((a, b) => b[1] - a[1])[0];
+
+  document.getElementById('profile-stats').innerHTML =
+    '<div class="bg-white border border-mushroom rounded-2xl p-3.5 text-center"><p class="text-lg font-display font-extrabold">' + total + '</p><p class="text-[10px] text-eggplant/50 font-semibold">Logs</p></div>' +
+    '<div class="bg-white border border-mushroom rounded-2xl p-3.5 text-center"><p class="text-lg font-display font-extrabold text-tomato">' + triggerCount + '</p><p class="text-[10px] text-eggplant/50 font-semibold">Triggers</p></div>' +
+    '<div class="bg-white border border-mushroom rounded-2xl p-3.5 text-center"><p class="text-[13px] font-display font-extrabold truncate">' + (topEntry ? escapeHtml(topEntry[0]) : '—') + '</p><p class="text-[10px] text-eggplant/50 font-semibold">Top Spot</p></div>';
+
+  renderAllergyPills('profile-allergy-pills');
+}
+
+/* ============================= DATA TOOLS ============================= */
+function exportData() {
+  const data = { profile: profile, logs: logs, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'appladay_data.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Data exported ⬇️');
+}
+function resetAllData() {
+  if (!confirm('This will permanently erase your profile and all check-in history from this device. Continue?')) return;
+  localStorage.removeItem(PROFILE_KEY);
+  localStorage.removeItem(LOGS_KEY);
+  location.reload();
+}
+function loadDemoData() {
+  if (!confirm('This will replace your current check-in history with 2 weeks of sample data. Continue?')) return;
+  const mealSlots = [{ type: 'Breakfast', hour: 8 }, { type: 'Lunch', hour: 12 }, { type: 'Dinner', hour: 18 }];
+  const mildSymptoms = ['stomach', 'hives', 'vomiting'];
+  const allSymptoms = ['stomach', 'hives', 'swelling', 'vomiting', 'breathing'];
+  const demo = [];
+  const now = new Date();
+
+  for (let dayAgo = 14; dayAgo >= 1; dayAgo--) {
+    mealSlots.forEach((slot, slotIndex) => {
+      const d = new Date(now);
+      d.setDate(d.getDate() - dayAgo);
+      d.setHours(slot.hour + Math.floor(Math.random() * 2), Math.floor(Math.random() * 60), 0, 0);
+      const hall = CAMPUS_HALLS[Math.floor(Math.random() * CAMPUS_HALLS.length)];
+      const isTrigger = (dayAgo * mealSlots.length + slotIndex) % 8 === 0;
+      let symptoms = [];
+      if (isTrigger) {
+        const pool = Math.random() < 0.85 ? mildSymptoms : allSymptoms;
+        const count = Math.random() < 0.75 ? 1 : 2;
+        symptoms = pool.slice().sort(() => Math.random() - 0.5).slice(0, count);
+      }
+      demo.push({
+        id: d.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
+        timestamp: d.toISOString(),
+        mealType: slot.type,
+        location: hall,
+        status: isTrigger ? 'trigger' : 'safe',
+        symptoms: symptoms
+      });
+    });
+  }
+  demo.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  logs = demo;
+  saveLogs();
+  showToast('Sample data loaded ✨');
+  renderProfile();
+  if (currentTab === 'history') renderHistory();
+  if (currentTab === 'safespots') renderSafeSpots();
+  if (currentTab === 'checkin') renderCheckIn();
+}
+
+/* ============================= GLOBAL EVENT DELEGATION =============================
+   Every interactive control in this app uses data-action (not inline on* attributes).
+   This guarantees correct behaviour even in strict/sandboxed hosting environments that
+   restrict inline event-handler attributes, since all listeners are attached here via
+   addEventListener on document, once, at load time. */
+document.addEventListener('click', function (e) {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  const id = el.dataset.id;
+  const value = el.dataset.value;
+  const tab = el.dataset.tab;
+
+  switch (action) {
+    case 'complete-onboarding': completeOnboarding(); break;
+    case 'toggle-allergy': toggleAllergy(id); break;
+    case 'switch-tab': switchTab(tab); break;
+    case 'export-data': exportData(); break;
+    case 'load-demo': loadDemoData(); break;
+    case 'reset-data': resetAllData(); break;
+    case 'close-emergency': closeEmergencyModal(); break;
+    case 'go-to-step2': goToStep2(); break;
+    case 'choose-status': chooseStatus(value); break;
+    case 'back-to-step1': backToStep1(); break;
+    case 'confirm-safe': confirmSafeMeal(); break;
+    case 'toggle-symptom': toggleSymptom(id); break;
+    case 'log-reaction': logReaction(); break;
+    case 'set-mealtime': setMealtime(value); break;
+    case 'set-history-filter': setHistoryFilter(value); break;
+    case 'delete-log': deleteLog(id); break;
+    default: break;
+  }
+});
+
+document.addEventListener('change', function (e) {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  switch (action) {
+    case 'lookup-change': renderLookupResult(el.value); break;
+    case 'set-location': setLocation(el.value); break;
+    case 'go-to-lookup': goToLookup(el.value); break;
+    default: break;
+  }
+});
+
+document.addEventListener('input', function (e) {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  switch (action) {
+    case 'name-input': updateName(el.value); break;
+    default: break;
+  }
+});
+
+/* ============================= BOOTSTRAP ============================= */
+function startApp() {
+  document.getElementById('onboarding-screen').classList.add('hidden');
+  document.getElementById('main-app').classList.remove('hidden');
+  document.getElementById('header-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  renderProfileNameInput();
+  resetCheckin();
+  switchTab('checkin');
+  detectLocation();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadProfile();
+  loadLogs();
+  renderAllergyPills('onboarding-allergy-pills');
+  if (profile.onboarded) {
+    startApp();
+  } else {
+    document.getElementById('onboarding-screen').classList.remove('hidden');
+    document.getElementById('main-app').classList.add('hidden');
+  }
+});
+</script>
+</body>
+</html>
