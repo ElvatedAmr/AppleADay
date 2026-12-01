@@ -99,6 +99,27 @@
 .text-citrus{color:rgb(184 131 15);}
 .border-citrus{border-color:rgb(242 183 20);}
 .bg-citrus\/20{background-color:rgb(242 183 20 / 0.20);}
+.bg-lilac{background-color:rgb(206 161 192);}
+.text-lilac{color:rgb(165 104 148);}
+.border-lilac{border-color:rgb(206 161 192);}
+.bg-lilac\/20{background-color:rgb(206 161 192 / 0.20);}
+.bg-lilac\/35{background-color:rgb(206 161 192 / 0.35);}
+.bg-plum{background-color:rgb(97 63 117);}
+.text-plum{color:rgb(97 63 117);}
+.border-plum{border-color:rgb(97 63 117);}
+.bg-plum\/10{background-color:rgb(97 63 117 / 0.10);}
+.bg-sage{background-color:rgb(173 198 152);}
+.text-sage{color:rgb(99 130 76);}
+.border-sage{border-color:rgb(173 198 152);}
+.bg-sage\/25{background-color:rgb(173 198 152 / 0.25);}
+.bg-mint{background-color:rgb(208 227 196);}
+.text-mint{color:rgb(208 227 196);}
+.border-mint{border-color:rgb(208 227 196);}
+.bg-mint\/60{background-color:rgb(208 227 196 / 0.6);}
+.bg-navy{background-color:rgb(36 47 64);}
+.text-navy{color:rgb(36 47 64);}
+.border-navy{border-color:rgb(36 47 64);}
+.bg-navy\/15{background-color:rgb(36 47 64 / 0.15);}
 
 /* ===== LAYOUT ===== */
 .block{display:block}
@@ -270,11 +291,19 @@ input,select{font-family:inherit}
 .focus\:border-kale:focus{border-color:#2D5A27}
 
 
-  html, body { background-color: #FAF9F5; font-family: 'Inter', sans-serif; color: #1E241E; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+  * { box-sizing: border-box; }
+  html { width: 100%; }
+  html, body { margin: 0; padding: 0; background-color: #1E241E; font-family: 'Inter', sans-serif; color: #1E241E; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; width: 100%; overflow-x: hidden; }
+  body { display: flex; justify-content: center; min-height: 100vh; }
   .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
   ::-webkit-scrollbar { display: none; }
   * { scrollbar-width: none; }
-  select { -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E241E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.1rem; }
+  /* Custom select: native arrow fully removed, our own chevron span (sibling, not background-image)
+     guarantees zero overlap with option text across iOS Safari / Android Chrome / desktop. */
+  select { -webkit-appearance: none; -moz-appearance: none; appearance: none; text-overflow: ellipsis; background: none; }
+  .select-wrap { position: relative; }
+  .select-wrap select { width: 100%; padding-right: 2.25rem !important; }
+  .select-wrap .select-chevron { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); pointer-events: none; width: 11px; height: 11px; border-right: 2px solid #1E241E; border-bottom: 2px solid #1E241E; transform: translateY(-65%) rotate(45deg); opacity: 0.55; }
   .pill-btn { transition: transform .12s ease, background-color .15s ease, color .15s ease, border-color .15s ease; touch-action: manipulation; }
   .pill-btn:active { transform: scale(0.95); }
   .press { transition: transform .12s ease; touch-action: manipulation; }
@@ -297,28 +326,43 @@ input,select{font-family:inherit}
 </head>
 <body class="bg-cream text-eggplant">
 
-<div class="max-w-md mx-auto min-h-screen bg-cream relative flex flex-col" id="phone">
+<div class="max-w-md mx-auto min-h-screen bg-cream relative flex flex-col" id="phone" style="width:100%;box-shadow:0 0 60px rgba(0,0,0,0.35)">
 
   <!-- ===================== ONBOARDING ===================== -->
   <div id="onboarding-screen" class="flex-1 flex flex-col safe-top">
-    <div class="px-7 pt-12 pb-4">
-      <div class="flex items-center gap-2 mb-6">
-        <svg viewBox="0 0 100 100" class="w-9 h-9" aria-hidden="true">
-          <path d="M50,32 C35,10 10,16 10,42 C10,66 29,86 50,86 C71,86 90,66 90,42 C90,16 65,10 50,32 Z" fill="#2D5A27"/>
-          <rect x="46" y="14" width="6" height="16" rx="3" fill="#1E241E" transform="rotate(14 49 22)"/>
-          <ellipse cx="63" cy="17" rx="11" ry="5.5" fill="#5B8C52" transform="rotate(-20 63 17)"/>
-          <g fill="#FAF9F5">
-            <rect x="44.5" y="46" width="11" height="28" rx="3"/>
-            <rect x="33" y="57.5" width="34" height="11" rx="3"/>
-          </g>
-        </svg>
-        <span class="font-display font-extrabold text-lg tracking-tight">ApplADay</span>
+    <div class="px-7 pt-10 pb-6 relative" style="background:linear-gradient(145deg,#242F40 0%,#613F75 62%,#C8A1C0 130%);overflow:hidden">
+      <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:9999px;background:rgba(255,255,255,0.08)"></div>
+      <div style="position:absolute;bottom:-40px;left:-20px;width:110px;height:110px;border-radius:9999px;background:rgba(173,198,152,0.18)"></div>
+      <div class="flex items-center gap-2 mb-7 relative">
+        <div class="w-10 h-10 rounded-2xl bg-white flex items-center justify-center flex-shrink-0">
+          <svg viewBox="0 0 100 100" class="w-7 h-7" aria-hidden="true">
+            <path d="M50,32 C35,10 10,16 10,42 C10,66 29,86 50,86 C71,86 90,66 90,42 C90,16 65,10 50,32 Z" fill="#2D5A27"/>
+            <rect x="46" y="14" width="6" height="16" rx="3" fill="#1E241E" transform="rotate(14 49 22)"/>
+            <ellipse cx="63" cy="17" rx="11" ry="5.5" fill="#5B8C52" transform="rotate(-20 63 17)"/>
+            <g fill="#FAF9F5">
+              <rect x="44.5" y="46" width="11" height="28" rx="3"/>
+              <rect x="33" y="57.5" width="34" height="11" rx="3"/>
+            </g>
+          </svg>
+        </div>
+        <span class="font-display font-extrabold text-lg tracking-tight text-white">ApplADay</span>
       </div>
-      <h1 class="text-[28px] leading-tight font-display font-extrabold">Eat without the guesswork.</h1>
-      <p class="text-eggplant/60 mt-2.5 text-[15px] leading-relaxed">A 10-second, zero-typing check-in before and after every meal — so you always know what's safe, what to avoid, and what your body's been telling you. Built by Terps, for campus life, on and off UMD.</p>
+      <h1 class="text-[28px] leading-tight font-display font-extrabold text-white relative">Eat without the guesswork.</h1>
+      <p class="text-white/80 mt-2.5 text-[15px] leading-relaxed relative">ApplADay is the food allergy companion built for college life: a 10-second, zero-typing check-in before and after every meal, so you always know what's safe, what to avoid, and what your body's been telling you — on campus or anywhere else. Built by Terps, for Terps.</p>
+      <div class="flex items-center gap-2 mt-5 relative flex-wrap">
+        <span class="bg-mint text-kale text-[11px] font-bold px-3 py-1.5 rounded-full">⚡ Zero typing</span>
+        <span class="bg-lilac/35 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">🌍 Works anywhere</span>
+        <span class="bg-white/15 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">🚨 Emergency-ready</span>
+      </div>
     </div>
 
     <div class="flex-1 overflow-y-auto px-7 pb-4">
+      <div class="grid grid-cols-3 gap-2.5 -mt-5 mb-6 relative">
+        <div class="bg-white border border-mushroom rounded-2xl p-3 text-center" style="box-shadow:0 8px 20px -10px rgba(30,36,30,0.25)"><div class="text-xl mb-1">🍽️</div><p class="text-[10.5px] font-bold text-eggplant/70 leading-tight">Log in 3 taps</p></div>
+        <div class="bg-white border border-mushroom rounded-2xl p-3 text-center" style="box-shadow:0 8px 20px -10px rgba(30,36,30,0.25)"><div class="text-xl mb-1">📍</div><p class="text-[10.5px] font-bold text-eggplant/70 leading-tight">Auto-GPS halls</p></div>
+        <div class="bg-white border border-mushroom rounded-2xl p-3 text-center" style="box-shadow:0 8px 20px -10px rgba(30,36,30,0.25)"><div class="text-xl mb-1">📈</div><p class="text-[10.5px] font-bold text-eggplant/70 leading-tight">Spot patterns</p></div>
+      </div>
+
       <label for="onboarding-name" class="block text-sm font-semibold mb-1.5 mt-2">What should we call you?</label>
       <p class="text-xs text-eggplant/50 mb-2">Totally optional — just makes things feel a little more like yours.</p>
       <input id="onboarding-name" type="text" maxlength="24" placeholder="Your first name" class="w-full border border-mushroom rounded-2xl px-4 py-3.5 mb-7 bg-white outline-none focus:border-kale text-[15px]">
@@ -328,7 +372,7 @@ input,select{font-family:inherit}
       <div id="picker-onboarding" class="mb-6"></div>
     </div>
 
-    <div class="px-7 pb-8 safe-bottom">
+    <div class="px-7 pb-8 pt-3 safe-bottom border-t border-mushroom bg-cream">
       <button type="button" id="btn-start" data-action="complete-onboarding" class="press w-full bg-kale text-white font-display font-bold py-4 rounded-2xl text-[15px]">Start checking in</button>
     </div>
   </div>
@@ -367,27 +411,40 @@ input,select{font-family:inherit}
 
         <div class="bg-white border border-mushroom rounded-3xl p-5 mb-5">
           <h3 class="font-display font-bold text-[15px] mb-3">Before you head over</h3>
-          <select id="lookup-select" data-action="lookup-change" class="w-full border border-mushroom rounded-xl px-3.5 py-3 bg-cream text-sm font-medium outline-none mb-3">
-            <option value="">Pick a dining hall…</option>
-          </select>
+          <div class="select-wrap mb-3">
+            <select id="lookup-select" data-action="lookup-change" class="w-full border border-mushroom rounded-xl pl-3.5 py-3 bg-cream text-sm font-medium outline-none">
+              <option value="">Pick a dining hall…</option>
+            </select>
+            <span class="select-chevron"></span>
+          </div>
           <div id="lookup-result"></div>
         </div>
 
-        <h3 class="font-display font-bold text-[15px] mb-3 mt-2">Map</h3>
+        <h3 class="font-display font-bold text-[15px] mb-1 mt-2">Your map</h3>
+        <p class="text-xs text-eggplant/50 mb-3 leading-relaxed">Numbered pins are places you've checked in, color-coded by how safe they've been for <em>you</em>. Tap "Find restaurants near me" to drop orange pins for real nearby spots, each flagged for your allergies right in the popup.</p>
         <div class="bg-white border border-mushroom rounded-3xl p-4 mb-6">
-          <div class="flex gap-2 mb-3 flex-wrap" id="map-filters">
-            <button type="button" data-action="set-map-filter" data-value="all" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-eggplant text-white border-eggplant">All Spots</button>
-            <button type="button" data-action="set-map-filter" data-value="campus" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-white text-eggplant/55 border-mushroom">On Campus</button>
-            <button type="button" data-action="set-map-filter" data-value="off" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-white text-eggplant/55 border-mushroom">Off Campus</button>
+          <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+            <div class="flex gap-2 flex-wrap" id="map-filters">
+              <button type="button" data-action="set-map-filter" data-value="all" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-eggplant text-white border-eggplant">All Spots</button>
+              <button type="button" data-action="set-map-filter" data-value="campus" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-white text-eggplant/55 border-mushroom">On Campus</button>
+              <button type="button" data-action="set-map-filter" data-value="off" class="pill-btn text-xs font-bold px-3.5 py-2 rounded-full border bg-white text-eggplant/55 border-mushroom">Off Campus</button>
+            </div>
           </div>
-          <div id="campus-map" class="relative w-full rounded-2xl overflow-hidden bg-celery" style="height:260px;z-index:0"></div>
+          <div id="campus-map" class="relative w-full rounded-2xl overflow-hidden bg-celery" style="height:280px;z-index:0"></div>
           <p class="text-[10px] text-eggplant/40 mt-2">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="underline">OpenStreetMap</a> contributors</p>
-          <div id="map-legend" class="flex items-center gap-3 flex-wrap mt-2 text-[11px] text-eggplant/55 font-medium"></div>
+          <div id="map-legend" class="flex items-center gap-3 flex-wrap mt-2.5 text-[11px] text-eggplant/55 font-medium"></div>
           <div id="map-empty" class="hidden text-center text-sm text-eggplant/45 italic py-10">No check-ins logged yet — your map will fill in as you go.</div>
 
           <div class="mt-4 pt-4 border-t border-mushroom">
+            <p class="text-[11px] font-bold text-eggplant/45 uppercase tracking-wide mb-1">Eat near me right now</p>
+            <p class="text-xs text-eggplant/50 mb-2.5 leading-relaxed">Pulls real restaurants near your GPS location and checks each one against your saved allergies — green pins look like a safer bet, amber means ask first, red flags a likely conflict.</p>
             <button type="button" id="btn-find-nearby" data-action="find-nearby" class="press w-full bg-celery text-kale font-semibold py-3 rounded-2xl text-sm flex items-center justify-center gap-2">📍 Find restaurants near me</button>
             <p id="nearby-status" class="text-xs text-eggplant/50 mt-2.5 hidden"></p>
+            <div id="nearby-legend" class="hidden flex items-center gap-3 flex-wrap mt-3 text-[11px] text-eggplant/55 font-medium">
+              <span class="flex items-center gap-1"><span style="width:8px;height:8px;border-radius:9999px;background:#2D5A27;display:inline-block"></span>Likely okay</span>
+              <span class="flex items-center gap-1"><span style="width:8px;height:8px;border-radius:9999px;background:#D97706;display:inline-block"></span>Ask first</span>
+              <span class="flex items-center gap-1"><span style="width:8px;height:8px;border-radius:9999px;background:#C83E37;display:inline-block"></span>Likely conflict</span>
+            </div>
             <div id="nearby-list" class="space-y-2 mt-2.5"></div>
           </div>
         </div>
@@ -492,14 +549,14 @@ input,select{font-family:inherit}
   </div>
 
   <!-- AI HELP CHAT -->
-  <button type="button" id="chat-fab" data-action="open-chat" class="press hidden fixed bottom-28 right-4 z-40 w-14 h-14 rounded-full bg-kale text-white text-2xl flex items-center justify-center" aria-label="Open help chat">💬</button>
+  <button type="button" id="chat-fab" data-action="open-chat" class="press hidden fixed bottom-28 right-4 z-40 w-14 h-14 rounded-full bg-plum text-white text-2xl flex items-center justify-center" aria-label="Open help chat">💬</button>
 
   <div id="chat-panel" class="hidden fixed inset-0 z-50 flex flex-col safe-top safe-bottom">
     <div class="absolute inset-0 bg-eggplant/40" data-action="close-chat"></div>
     <div class="relative mt-auto bg-cream rounded-t-[2rem] pop-in flex flex-col" style="height:82%">
       <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-mushroom flex-shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-full bg-kale text-white flex items-center justify-center text-base">🌱</div>
+          <div class="w-9 h-9 rounded-full bg-plum text-white flex items-center justify-center text-base">🌱</div>
           <div>
             <p class="font-display font-bold text-sm leading-tight">ApplADay Helper</p>
             <p class="text-[11px] text-eggplant/50">Answers FAQs — on-device, no internet needed</p>
@@ -585,6 +642,11 @@ const SYMPTOMS = [
   { id: 'breathing', label: 'Trouble Breathing', severe: true }
 ];
 
+const FOOD_ITEMS = [
+  'Chicken', 'Rice', 'Pasta', 'Salad', 'Stir Fry', 'Pizza', 'Sandwich', 'Soup',
+  'Burger', 'Fries', 'Tacos', 'Sushi', 'Noodles', 'Eggs', 'Pancakes',
+  'Smoothie', 'Fruit', 'Dessert', 'Bread / Toast', 'Dairy / Cheese'
+];
 const SAFE_MOODS = [
   { id: 'great', emoji: '😋', label: 'Great' },
   { id: 'good', emoji: '🙂', label: 'Good' },
@@ -617,6 +679,7 @@ const CHAT_KB = [
   { keywords: ['history', 'past meals', 'delete a log', 'remove a log', 'delete log'], answer: "Your full timeline lives in the History tab. Tap the ✕ on any entry to delete it, or use the filter pills to see just Safe or just Trigger meals." },
   { keywords: ['who made', 'what is this app', 'what does this app do', 'about appladay', 'about this app'], answer: "ApplADay is a food allergy companion built for college life — quick, zero-typing check-ins before and after meals, so you can actually spot patterns instead of guessing." },
   { keywords: ['mood', 'emoji', 'feeling'], answer: "After you log a meal, you can tap an emoji for how you're feeling — it shows up right in your History so you can see patterns in more than just safe vs. trigger." },
+  { keywords: ['what did i eat', 'remember what i ate', 'what food', 'food log', 'what i ate'], answer: "On step 3 of check-in you can tap quick food chips (like Chicken, Pasta, Salad) and add a short note — zero typing required for the chips. It all shows up right in your History entry, so you'll always know exactly what you ate when something was a trigger." },
   { keywords: ['hi', 'hello', 'hey', 'yo'], answer: "Hey! I'm here to help with anything about using ApplADay. Ask me about check-ins, allergies, Safe Spots, the map, or emergencies." },
   { keywords: ['thank', 'thanks'], answer: "Anytime! Stay safe out there 🍏" }
 ];
@@ -657,6 +720,40 @@ const GENERAL_TIPS = {
   'kosher': "Ask about ingredient sourcing and whether meat and dairy are prepared on separate equipment."
 };
 
+/* Lightweight cuisine/name → allergen-risk heuristic used to color nearby-restaurant pins.
+   This is a rough, general-knowledge signal (not a guarantee) to help prioritize which
+   place to ask about first — real confirmation always has to come from the staff. */
+const CUISINE_RISK = {
+  'peanuts': { high: ['thai', 'vietnamese', 'indonesian', 'chinese', 'african', 'satay'], medium: ['asian', 'noodle', 'sushi', 'korean'] },
+  'tree-nuts': { high: ['indian', 'mediterranean', 'bakery', 'dessert', 'lebanese'], medium: ['italian', 'french', 'cafe'] },
+  'dairy': { high: ['pizza', 'italian', 'ice_cream', 'cafe', 'bakery', 'french'], medium: ['american', 'mexican', 'breakfast'] },
+  'lactose': { high: ['pizza', 'italian', 'ice_cream', 'cafe', 'bakery'], medium: ['american', 'mexican'] },
+  'gluten': { high: ['pizza', 'italian', 'bakery', 'pasta', 'sandwich'], medium: ['american', 'chinese', 'japanese'] },
+  'shellfish': { high: ['seafood', 'sushi', 'thai', 'vietnamese', 'cajun'], medium: ['asian', 'chinese'] },
+  'fish': { high: ['seafood', 'sushi', 'japanese'], medium: ['thai', 'vietnamese', 'mediterranean'] },
+  'soy': { high: ['chinese', 'japanese', 'korean', 'asian', 'vietnamese', 'thai'], medium: [] },
+  'sesame': { high: ['middle_eastern', 'mediterranean', 'lebanese', 'korean', 'chinese'], medium: ['asian'] },
+  'eggs': { high: ['bakery', 'breakfast', 'brunch', 'french'], medium: ['american', 'sandwich'] },
+  'vegan': { high: ['steak_house', 'bbq', 'seafood'], medium: ['american', 'french'] },
+  'vegetarian': { high: ['steak_house', 'bbq', 'seafood'], medium: [] },
+  'halal': { high: ['steak_house', 'bbq', 'pork', 'spanish'], medium: [] }
+};
+function nearbyRiskLevel(spot) {
+  const myAllergies = profile.allergies;
+  if (!myAllergies.length) return 'neutral';
+  const haystack = ((spot.cuisine || '') + ' ' + (spot.name || '')).toLowerCase();
+  let worst = 'neutral';
+  myAllergies.forEach(a => {
+    const rule = CUISINE_RISK[a];
+    if (!rule) return;
+    if (rule.high.some(k => haystack.includes(k))) worst = 'high';
+    else if (rule.medium.some(k => haystack.includes(k)) && worst !== 'high') worst = 'medium';
+  });
+  return worst;
+}
+function riskColor(level) { return level === 'high' ? '#C83E37' : level === 'medium' ? '#D97706' : '#2D5A27'; }
+function riskLabel(level) { return level === 'high' ? 'Likely conflict — ask first' : level === 'medium' ? 'Possible overlap — ask to be safe' : 'No obvious conflict with your profile'; }
+
 /* ============================= STATE ============================= */
 const PROFILE_KEY = 'appladay_profile_v3';
 const LOGS_KEY = 'appladay_logs_v3';
@@ -672,6 +769,8 @@ let checkinState = {
   status: null,
   symptoms: new Set(),
   mood: null,
+  foods: new Set(),
+  foodNote: '',
   location: null,
   locationSource: 'auto',
   mealType: 'Lunch',
@@ -967,7 +1066,7 @@ function resetCheckin() {
   const keepSource = checkinState.locationSource;
   const keepCoords = checkinState.coords;
   checkinState = {
-    step: 1, status: null, symptoms: new Set(), mood: null,
+    step: 1, status: null, symptoms: new Set(), mood: null, foods: new Set(), foodNote: '',
     location: keepLocation, locationSource: keepSource,
     mealType: autoMealType(), coords: keepCoords, locating: false
   };
@@ -1048,7 +1147,10 @@ function contextBarHtml() {
           '<span class="text-[10px] text-eggplant/50 border border-mushroom rounded-full px-2 py-0.5 flex-shrink-0">' + sourceTag + '</span>' +
         '</div>' +
       '</div>' +
-      '<select data-action="set-location" class="w-full mt-2.5 text-xs border border-mushroom rounded-xl px-3 py-2 bg-cream outline-none font-medium">' + options + '</select>' +
+      '<div class="select-wrap mt-2.5">' +
+        '<select data-action="set-location" class="w-full text-xs border border-mushroom rounded-xl pl-3 py-2 bg-cream outline-none font-medium">' + options + '</select>' +
+        '<span class="select-chevron"></span>' +
+      '</div>' +
     '</div>'
   );
 }
@@ -1058,9 +1160,12 @@ function quickLookupHtml() {
   return (
     '<div class="bg-white border border-mushroom rounded-2xl p-4 mb-4 fade-in">' +
       '<p class="text-[11px] font-bold text-eggplant/50 uppercase tracking-wide mb-2.5">Before you eat</p>' +
-      '<select data-action="go-to-lookup" class="w-full border border-mushroom rounded-xl px-3 py-2.5 bg-cream text-sm font-medium outline-none">' +
-        '<option value="">Where are you headed? Get allergen info →</option>' + options +
-      '</select>' +
+      '<div class="select-wrap">' +
+        '<select data-action="go-to-lookup" class="w-full border border-mushroom rounded-xl pl-3 py-2.5 bg-cream text-sm font-medium outline-none">' +
+          '<option value="">Where are you headed? Get allergen info →</option>' + options +
+        '</select>' +
+        '<span class="select-chevron"></span>' +
+      '</div>' +
     '</div>'
   );
 }
@@ -1109,11 +1214,19 @@ function renderCheckIn() {
       const cls = active ? 'bg-celery border-kale' : 'bg-cream border-mushroom';
       return '<button type="button" data-action="set-mood" data-id="' + m.id + '" class="pill-btn flex-1 border rounded-2xl py-3.5 text-center ' + cls + '"><div class="text-2xl mb-1">' + m.emoji + '</div><div class="text-[11px] font-semibold text-eggplant/70">' + m.label + '</div></button>';
     }).join('');
+    const foodPills = FOOD_ITEMS.map(f => {
+      const active = checkinState.foods.has(f);
+      const cls = active ? 'bg-lilac/35 text-plum border-lilac' : 'bg-cream text-eggplant/65 border-mushroom';
+      return '<button type="button" data-action="toggle-food" data-id="' + escapeAttr(f) + '" class="pill-btn border rounded-full px-3 py-2 text-xs font-semibold ' + cls + '">' + (active ? '✓ ' : '') + escapeHtml(f) + '</button>';
+    }).join('');
     html +=
       '<div class="fade-in text-center bg-white border border-mushroom rounded-3xl p-7">' +
         '<div class="text-5xl mb-3">🎉</div>' +
         '<h2 class="text-xl font-display font-bold mb-1">Nice — logging a safe meal</h2>' +
         '<p class="text-sm text-eggplant/55 mb-5">' + escapeHtml(checkinState.mealType) + ' · ' + escapeHtml(checkinState.location || 'Unknown') + '</p>' +
+        '<p class="text-[11px] font-bold text-plum uppercase tracking-wide mb-2.5 text-left">What did you eat? (optional — tap any that fit)</p>' +
+        '<div class="flex flex-wrap gap-2 mb-3 justify-start">' + foodPills + '</div>' +
+        '<input type="text" data-action="food-note" value="' + escapeAttr(checkinState.foodNote) + '" placeholder="Anything else? e.g. \'added peanut sauce\'" class="w-full border border-mushroom rounded-2xl px-3.5 py-2.5 bg-cream outline-none focus:border-kale text-xs mb-6 text-left">' +
         '<p class="text-[11px] font-bold text-eggplant/45 uppercase tracking-wide mb-2.5 text-left">How are you feeling? (optional)</p>' +
         '<div class="flex gap-2 mb-6">' + moodPills + '</div>' +
         '<button type="button" data-action="confirm-safe" class="press w-full bg-eggplant text-white font-display font-bold py-4 rounded-2xl text-lg">Confirm Safe Meal</button>' +
@@ -1131,11 +1244,19 @@ function renderCheckIn() {
       const cls = active ? 'bg-blush border-tomato' : 'bg-cream border-mushroom';
       return '<button type="button" data-action="set-mood" data-id="' + m.id + '" class="pill-btn flex-1 border rounded-2xl py-3 text-center ' + cls + '"><div class="text-xl mb-0.5">' + m.emoji + '</div><div class="text-[10px] font-semibold text-eggplant/70">' + m.label + '</div></button>';
     }).join('');
+    const foodPills = FOOD_ITEMS.map(f => {
+      const active = checkinState.foods.has(f);
+      const cls = active ? 'bg-lilac/35 text-plum border-lilac' : 'bg-cream text-eggplant/65 border-mushroom';
+      return '<button type="button" data-action="toggle-food" data-id="' + escapeAttr(f) + '" class="pill-btn border rounded-full px-3 py-2 text-xs font-semibold ' + cls + '">' + (active ? '✓ ' : '') + escapeHtml(f) + '</button>';
+    }).join('');
     html +=
       '<div class="fade-in bg-white border border-mushroom rounded-3xl p-6">' +
         '<h2 class="text-xl font-display font-bold mb-1">Sorry to hear that 💛</h2>' +
         '<p class="text-sm text-eggplant/55 mb-4">What are you feeling? Tap everything that applies.</p>' +
         '<div class="grid grid-cols-2 gap-2 mb-4">' + pills + '</div>' +
+        '<p class="text-[11px] font-bold text-plum uppercase tracking-wide mb-2.5">What did you eat? (helps you spot the pattern)</p>' +
+        '<div class="flex flex-wrap gap-2 mb-3">' + foodPills + '</div>' +
+        '<input type="text" data-action="food-note" value="' + escapeAttr(checkinState.foodNote) + '" placeholder="Anything else? e.g. \'shared fryer, fries\'" class="w-full border border-mushroom rounded-2xl px-3.5 py-2.5 bg-cream outline-none focus:border-kale text-xs mb-5">' +
         '<p class="text-[11px] font-bold text-eggplant/45 uppercase tracking-wide mb-2.5">Mood (optional)</p>' +
         '<div class="flex gap-2 mb-5">' + moodPills + '</div>' +
         '<div class="bg-white border border-turmeric/30 text-turmeric text-xs rounded-2xl p-3.5 mb-5 leading-relaxed">Trouble breathing or real swelling? Use your EpiPen if it\'s prescribed, and call 911 or UMD Police (301-405-3333) right away.</div>' +
@@ -1172,6 +1293,15 @@ function setMood(id) {
   checkinState.mood = checkinState.mood === id ? null : id;
   renderCheckIn();
 }
+function toggleFood(name) {
+  if (checkinState.foods.has(name)) checkinState.foods.delete(name);
+  else checkinState.foods.add(name);
+  renderCheckIn();
+}
+function setFoodNote(val) {
+  // Updates state without a full re-render so the input never loses focus mid-type.
+  checkinState.foodNote = val;
+}
 function saveLogEntry(status, symptomIds) {
   logs.unshift({
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -1181,6 +1311,8 @@ function saveLogEntry(status, symptomIds) {
     status: status,
     symptoms: symptomIds || [],
     mood: checkinState.mood || null,
+    foods: Array.from(checkinState.foods),
+    foodNote: (checkinState.foodNote || '').trim(),
     coords: checkinState.coords || null
   });
   saveLogs();
@@ -1399,25 +1531,47 @@ function findNearbyRestaurants() {
           }).filter(Boolean).sort((a, b) => a.dist - b.dist).slice(0, 12);
 
           nearbyMarkersLayer.clearLayers();
+          const myAllergyLabels = profile.allergies.map(a => allergyLabel(a));
+          const reminderLine = myAllergyLabels.length
+            ? 'Mention to staff: ' + myAllergyLabels.slice(0, 3).join(', ') + (myAllergyLabels.length > 3 ? ' + more' : '')
+            : null;
+          document.getElementById('nearby-legend').classList.toggle('hidden', !elements.length);
           if (!elements.length) {
             statusEl.textContent = "No restaurants found nearby through OpenStreetMap's data for this spot — try again somewhere with more listed venues.";
           } else {
-            statusEl.textContent = 'Found ' + elements.length + ' spot' + (elements.length > 1 ? 's' : '') + ' within about a kilometer:';
-            elements.forEach(spot => {
-              const marker = L.marker([spot.lat, spot.lng], { icon: pinDivIcon('#D97706', '🍽') });
-              marker.bindPopup('<strong>' + escapeHtml(spot.name) + '</strong><br>' + spot.dist + 'm away' + (spot.cuisine ? '<br>' + escapeHtml(spot.cuisine) : ''));
+            statusEl.textContent = 'Found ' + elements.length + ' spot' + (elements.length > 1 ? 's' : '') + ' within about a kilometer. Pins are colored using your allergy profile — tap one for details, or ask staff to confirm before you order.';
+            elements.forEach((spot, i) => {
+              const risk = nearbyRiskLevel(spot);
+              spot.risk = risk;
+              const marker = L.marker([spot.lat, spot.lng], { icon: pinDivIcon(riskColor(risk), String(i + 1)) });
+              const mapsQuery = encodeURIComponent(spot.name + ' ' + spot.lat + ',' + spot.lng);
+              marker.bindPopup(
+                '<strong>' + escapeHtml(spot.name) + '</strong><br>' + spot.dist + 'm away' + (spot.cuisine ? ' · ' + escapeHtml(spot.cuisine) : '') +
+                '<br><span style="color:' + riskColor(risk) + ';font-weight:700">' + escapeHtml(riskLabel(risk)) + '</span>' +
+                (reminderLine ? '<br><span style="color:#613F75;font-weight:600">' + escapeHtml(reminderLine) + '</span>' : '') +
+                '<br><a href="https://www.google.com/maps/search/?api=1&query=' + mapsQuery + '" target="_blank" rel="noopener" style="color:#2D5A27;font-weight:700">Directions ↗</a>'
+              );
               marker.addTo(nearbyMarkersLayer);
             });
           }
-          listEl.innerHTML = elements.map(spot => {
+          listEl.innerHTML = elements.map((spot, i) => {
             const mapsQuery = encodeURIComponent(spot.name + ' ' + spot.lat + ',' + spot.lng);
+            const risk = spot.risk || 'neutral';
             return (
-              '<div class="bg-cream border border-mushroom rounded-xl p-3 flex items-center justify-between gap-2">' +
-                '<div class="min-w-0"><p class="text-sm font-semibold truncate">' + escapeHtml(spot.name) + '</p><p class="text-[11px] text-eggplant/50">' + spot.dist + 'm away' + (spot.cuisine ? ' · ' + escapeHtml(spot.cuisine) : '') + '</p></div>' +
-                '<a href="https://www.google.com/maps/search/?api=1&query=' + mapsQuery + '" target="_blank" rel="noopener" class="press text-xs font-bold text-kale flex-shrink-0">Directions ↗</a>' +
+              '<div class="bg-cream border border-mushroom rounded-xl p-3 cursor-pointer" data-action="focus-nearby" data-value="' + i + '">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div class="flex items-center gap-2.5 min-w-0">' +
+                    '<span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-white flex-shrink-0" style="background:' + riskColor(risk) + '">' + (i + 1) + '</span>' +
+                    '<div class="min-w-0"><p class="text-sm font-semibold truncate">' + escapeHtml(spot.name) + '</p><p class="text-[11px] text-eggplant/50">' + spot.dist + 'm away' + (spot.cuisine ? ' · ' + escapeHtml(spot.cuisine) : '') + '</p></div>' +
+                  '</div>' +
+                  '<a href="https://www.google.com/maps/search/?api=1&query=' + mapsQuery + '" target="_blank" rel="noopener" class="press text-xs font-bold text-kale flex-shrink-0">Directions ↗</a>' +
+                '</div>' +
+                '<p class="text-[11px] font-semibold mt-1.5" style="color:' + riskColor(risk) + '">' + (risk === 'high' ? '⚠️ ' : risk === 'medium' ? '❓ ' : '✓ ') + escapeHtml(riskLabel(risk)) + '</p>' +
+                (reminderLine ? '<p class="text-[11px] text-plum font-semibold mt-1">🗣️ ' + escapeHtml(reminderLine) + '</p>' : '') +
               '</div>'
             );
           }).join('');
+          window._nearbySpots = elements;
           btn.disabled = false;
         })
         .catch(() => {
@@ -1431,6 +1585,18 @@ function findNearbyRestaurants() {
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
+}
+
+function focusNearbySpot(index) {
+  const spots = window._nearbySpots || [];
+  const spot = spots[index];
+  if (!spot || !leafletMap) return;
+  leafletMap.setView([spot.lat, spot.lng], 17);
+  nearbyMarkersLayer.eachLayer(m => {
+    const ll = m.getLatLng();
+    if (Math.abs(ll.lat - spot.lat) < 0.00001 && Math.abs(ll.lng - spot.lng) < 0.00001) m.openPopup();
+  });
+  document.getElementById('campus-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function renderSafeSpots() {
@@ -1519,6 +1685,12 @@ function renderHistory() {
     const symptomsHtml = (!isSafe && log.symptoms && log.symptoms.length)
       ? '<div class="flex flex-wrap gap-1 mt-1.5">' + log.symptoms.map(sid => '<span class="text-[10px] bg-blush text-tomato font-semibold px-2 py-0.5 rounded-full">' + escapeHtml(symptomLabel(sid)) + '</span>').join('') + '</div>'
       : '';
+    const hasFoods = (log.foods && log.foods.length) || log.foodNote;
+    const foodHtml = hasFoods
+      ? '<div class="flex items-start gap-1.5 mt-1.5"><span class="text-xs flex-shrink-0">🍽️</span><p class="text-xs text-plum font-medium leading-snug">' +
+          [(log.foods || []).join(', '), log.foodNote].filter(Boolean).map(s => escapeHtml(s)).join(' — ') +
+        '</p></div>'
+      : '';
     const mood = log.mood ? moodMeta(log.mood) : null;
     return (
       '<div class="bg-white border border-mushroom rounded-2xl p-4 flex items-start justify-between gap-3">' +
@@ -1527,6 +1699,7 @@ function renderHistory() {
           '<div class="min-w-0">' +
             '<p class="font-semibold text-sm truncate">' + escapeHtml(log.mealType) + ' · ' + escapeHtml(log.location) + (mood ? ' <span title="' + escapeAttr(mood.label) + '">' + mood.emoji + '</span>' : '') + '</p>' +
             '<p class="text-xs text-eggplant/50">' + fmtDateTime(log.timestamp) + '</p>' +
+            foodHtml +
             symptomsHtml +
           '</div>' +
         '</div>' +
@@ -1604,6 +1777,7 @@ function loadDemoData() {
   const allSymptoms = ['stomach', 'hives', 'swelling', 'vomiting', 'breathing'];
   const safeMoodIds = SAFE_MOODS.map(m => m.id);
   const triggerMoodIds = TRIGGER_MOODS.map(m => m.id);
+  const triggerNotes = ['shared fryer oil', 'sauce had hidden dairy', 'cross-contact at the grill station', 'not sure — ate fast, didn\'t ask'];
   const demo = [];
   const now = new Date();
 
@@ -1622,6 +1796,7 @@ function loadDemoData() {
         symptoms = pool.slice().sort(() => Math.random() - 0.5).slice(0, count);
       }
       const moodPool = isTrigger ? triggerMoodIds : safeMoodIds;
+      const foodPool = FOOD_ITEMS.slice().sort(() => Math.random() - 0.5).slice(0, 1 + Math.floor(Math.random() * 2));
       demo.push({
         id: d.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
         timestamp: d.toISOString(),
@@ -1630,6 +1805,8 @@ function loadDemoData() {
         status: isTrigger ? 'trigger' : 'safe',
         symptoms: symptoms,
         mood: Math.random() < 0.7 ? moodPool[Math.floor(Math.random() * moodPool.length)] : null,
+        foods: Math.random() < 0.8 ? foodPool : [],
+        foodNote: isTrigger && Math.random() < 0.5 ? triggerNotes[Math.floor(Math.random() * triggerNotes.length)] : '',
         coords: CAMPUS_COORDS[hall] || null
       });
     });
@@ -1662,7 +1839,7 @@ function appendChatBubble(role, text) {
   const isUser = role === 'user';
   const bubble =
     '<div class="flex ' + (isUser ? 'justify-end' : 'justify-start') + ' fade-in">' +
-      '<div class="max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ' + (isUser ? 'bg-kale text-white rounded-br-md' : 'bg-white border border-mushroom text-eggplant rounded-bl-md') + '">' + escapeHtml(text) + '</div>' +
+      '<div class="max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ' + (isUser ? 'bg-plum text-white rounded-br-md' : 'bg-white border border-mushroom text-eggplant rounded-bl-md') + '">' + escapeHtml(text) + '</div>' +
     '</div>';
   wrap.insertAdjacentHTML('beforeend', bubble);
   wrap.scrollTop = wrap.scrollHeight;
@@ -1732,6 +1909,7 @@ document.addEventListener('click', function (e) {
     case 'back-to-step1': backToStep1(); break;
     case 'confirm-safe': confirmSafeMeal(); break;
     case 'toggle-symptom': toggleSymptom(id); break;
+    case 'toggle-food': toggleFood(id); break;
     case 'log-reaction': logReaction(); break;
     case 'set-mealtime': setMealtime(value); break;
     case 'set-history-filter': setHistoryFilter(value); break;
@@ -1739,6 +1917,7 @@ document.addEventListener('click', function (e) {
     case 'set-mood': setMood(id); break;
     case 'set-map-filter': setMapFilter(value); break;
     case 'find-nearby': findNearbyRestaurants(); break;
+    case 'focus-nearby': focusNearbySpot(parseInt(value, 10)); break;
     case 'open-chat': openChat(); break;
     case 'close-chat': closeChat(); break;
     case 'send-chat': sendChat(); break;
@@ -1773,6 +1952,7 @@ document.addEventListener('input', function (e) {
   switch (action) {
     case 'name-input': updateName(el.value); break;
     case 'search-allergy': searchAllergy(el.dataset.picker, el.value); break;
+    case 'food-note': setFoodNote(el.value); break;
     default: break;
   }
 });
